@@ -14838,8 +14838,11 @@ html.ph213.m1 body>.pop.pop button.arm1{background:#7a2a10!important;color:#fff!
 html.ph213.m1.mA:not(.b213):not(.goW) #gob#gob{font-size:16px!important;padding:0!important;border-radius:8px!important}
 html.ph213.m1.mA:not(.b213) #gob#gob::after{font-size:11px!important}
 /* 戦闘の技の溜めの印：小さく（アニメの scale に負けないよう大きさそのものを変える） */
-html.ph213.m1 .wi74.wi74{width:18px!important;height:18px!important;font-size:11px!important;border-width:1.5px!important;margin-top:-2px}
-html.ph213.m1 .wi74.wi74 img,html.ph213.m1 .wi74.wi74 .ic185w{width:13px!important;height:13px!important}
+/* 技を出した時の頭の上の絵（.sk82）も小さく、頭の左上へ */
+html.ph213.m1 #pcs .pc>.sk82{font-size:16px!important;left:18%!important;top:4%!important}
+html.ph213.m1 #pcs .pc>.sk82 img,html.ph213.m1 #pcs .pc>.sk82 i{width:16px!important;height:16px!important}
+html.ph213.m1 .wi74.wi74{width:15px!important;height:15px!important;font-size:9px!important;border-width:1.5px!important;margin-top:-2px;box-shadow:0 0 3px var(--c74),0 1px 0 #000!important}
+html.ph213.m1 .wi74.wi74 img,html.ph213.m1 .wi74.wi74 .ic185w{width:11px!important;height:11px!important}
 /* 実機スクショの直し：「後ろ/前」の札は盤にかぶるので出さない（青と赤の線で分かる）・マスの線は薄く */
 html.ph213.m1 #rl24 .fb24{display:none!important}
 html.ph213.m1 #field .cell.cell{box-shadow:inset 0 0 0 1px rgba(16,32,22,.06)!important}
@@ -14912,7 +14915,7 @@ html.ph213.m1 body>.pop.pop>.x26{position:absolute!important;right:4px!important
   const bodies=[];for(const e of document.querySelectorAll('#pcs .pc:not(.dead):not(.hid)')){const sp=e.querySelector(':scope>.spr');const r=(sp||e).getBoundingClientRect();if(r.width<4)continue;if(x0>r.left&&x0<r.right&&y0+24>r.top&&y0<r.bottom)continue;bodies.push(r)}
   const ov=(a0,a1,b0,b1)=>Math.max(0,Math.min(a1,b1)-Math.max(a0,b0));
   let best=null;for(const [dx,dy] of [[-22,17],[22,17],[0,0],[-20,0],[20,0],[-42,17],[42,17],[0,-18]]){const x=x0+dx,y=y0+dy;let sc=0;
-   for(const [ox,oy] of others)sc+=3*ov(x-9,x+9,ox-9,ox+9)*ov(y-18,y,oy-18,oy)/324;
+   for(const [ox,oy] of others)sc+=3*ov(x-8,x+8,ox-8,ox+8)*ov(y-16,y,oy-16,oy)/256;
    for(const r of bodies)sc+=ov(x-9,x+9,r.left+r.width*.15,r.right-r.width*.15)*ov(y-18,y,r.top+r.height*.2,r.bottom-r.height*.1)/324;
    if(!best||sc<best[0]-0.01)best=[sc,x,y]}
   n.style.left=best[1]+'px';n.style.top=best[2]+'px';}}).observe(document.body,{childList:true,subtree:true});

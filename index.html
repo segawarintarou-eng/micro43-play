@@ -15169,6 +15169,14 @@ html.ph213.m1 body>.pop.pop>.x26{position:absolute!important;right:4px!important
      const want=j===k?'':String(j/k);if(i.style.scale!==want){i.style.transformOrigin='50% 100%';i.style.scale=want}}
     {const cs2=[...document.querySelectorAll('#hand>.card')].filter(c=>c._m1j&&c.querySelector('.hface>i.i164'));for(const c of cs2){let j=c._m1j;for(const o of cs2)if(o._m1k===c._m1k)j=Math.min(j,o._m1j);/* 控えの子はみな同じ大きさ（★3が★1より小さく見えない） */if(j!==c._m1j){const i=c.querySelector('.hface>i.i164');const want=j===c._m1k?'':String(j/c._m1k);if(i.style.scale!==want){i.style.transformOrigin='50% 100%';i.style.scale=want}}}}
    }}catch(x){}requestAnimationFrame(fit)};requestAnimationFrame(fit)}
+
+ /* (M1-low) スマホ：盤の上の行は頭の上にHPバーを出す余白が無い（上の帯のすぐ下）→ 押し下げられて子にかぶる。その子だけバーを足元の下へ（確認役 A10 12-04） */
+ if(!window.M1LOWOFF){const stl=document.createElement('style');stl.textContent='html.ph213.m1 body #pcs .pc.pc.og24.m1low>.tbar.tbar{top:calc(100% + 1px)!important;bottom:auto!important;translate:-50% 0!important;margin-top:0!important}';document.head.appendChild(stl);
+  setInterval(()=>{try{const on=ON()&&R.classList.contains('m1');const ps=document.querySelectorAll('#pcs .pc.og24');if(!on){for(const e of ps)if(e.classList.contains('m1low'))e.classList.remove('m1low');return}
+   const pr=document.getElementById('pcs');if(!pr)return;const fr=pr.getBoundingClientRect();const lim=Math.max(fr.top-16,(window.BOX26&&window.BOX26.T)||-1e9)+2;const W=[];
+   for(const e of ps){const tb=e.querySelector(':scope>.tbar');const hd=parseFloat(e.style.getPropertyValue('--hd26'));if(!tb||!isFinite(hd)||!e.offsetHeight||e.classList.contains('dead')){W.push([e,false]);continue}
+    const er=e.getBoundingClientRect(),pe=er.height/e.offsetHeight||1;const bt=er.top+hd*pe-tb.offsetHeight*pe;W.push([e,bt<lim])}
+   for(const [e,v] of W)if(e.classList.contains('m1low')!==v)e.classList.toggle('m1low',v)}catch(x){}},150)}
 }catch(e){console.error('M1',e)}})();
 
 </script><script>

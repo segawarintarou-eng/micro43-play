@@ -14838,6 +14838,8 @@ html.ph213.m1 body>.pop.pop button.arm1{background:#7a2a10!important;color:#fff!
 html.ph213.m1.mA:not(.b213):not(.goW) #gob#gob{font-size:16px!important;padding:0!important;border-radius:8px!important}
 html.ph213.m1.mA:not(.b213) #gob#gob::after{font-size:11px!important}
 /* 戦闘の技の溜めの印：小さく（アニメの scale に負けないよう大きさそのものを変える） */
+/* 状態の絵（濡れ・燃え等 .st36）はキャラを大きくした分だけ小さく戻す（頭の上の丸い印が固まらない） */
+html.ph213.m1 #pcs .pc>.st36{scale:.6;transform-origin:50% 100%}
 /* 技を出した時の頭の上の絵（.sk82）も小さく、頭の左上へ */
 html.ph213.m1 #pcs .pc>.sk82{font-size:16px!important;left:18%!important;top:4%!important}
 html.ph213.m1 #pcs .pc>.sk82 img,html.ph213.m1 #pcs .pc>.sk82 i{width:16px!important;height:16px!important}
@@ -14918,7 +14920,7 @@ html.ph213.m1 body>.pop.pop>.x26{position:absolute!important;right:4px!important
    for(const [ox,oy] of others)sc+=3*ov(x-8,x+8,ox-8,ox+8)*ov(y-16,y,oy-16,oy)/256;
    for(const r of bodies)sc+=ov(x-9,x+9,r.left+r.width*.15,r.right-r.width*.15)*ov(y-18,y,r.top+r.height*.2,r.bottom-r.height*.1)/324;
    if(!best||sc<best[0]-0.01)best=[sc,x,y]}
-  n.style.left=best[1]+'px';n.style.top=best[2]+'px';}}).observe(document.body,{childList:true,subtree:true});
+  n.style.left=best[1]+'px';n.style.top=best[2]+'px';if(best[0]>=0.3||others.filter(([ox,oy])=>Math.hypot(ox-best[1],oy-best[2])<40).length>=2)n.style.visibility='hidden';}}).observe(document.body,{childList:true,subtree:true});
  // 窓が出た直後のクリックは窓に通さない（子を押した指の離しで、下に出た「売る」を押してしまうのを防ぐ）。窓が出たらすぐ上下を決め直す
  let popT=0;new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.classList&&n.classList.contains('pop')){popT=Date.now();try{tick()}catch(x){}}}).observe(document.body,{childList:true});
  document.addEventListener('click',e=>{if(!R.classList.contains('m1')||Date.now()-popT>450)return;const p=e.target.closest&&e.target.closest('body>.pop');if(p){e.stopPropagation();e.preventDefault()}},true);

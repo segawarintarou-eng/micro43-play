@@ -14915,7 +14915,15 @@ window.HADE={fixIcons,faceCrop,atkHit,skill,ougi,wzSkill,pasShow,faceFit,boom,ce
   const L={W,H,by,pad,lw,gap,cntH,x0};
   if(nc<=12&&!window.M1OLDBENCH){// A3：控えは右に 3列×3段、その下に開戦（横いっぱい）
    const s3=58,rw=3*s3+2*gap,goH3=50,sh3=Math.min(96,Math.floor((ah-goH3-gap-2*gap)/3)),x1=W-pad-rw-pad;const t3=Math.floor(Math.min(ah/nr,(x1-x0)/nc));
-   Object.assign(L,{mode:'A',t:t3,s:s3,sh:sh3,x1,ah,rw,
+   /* B3：盤が高さいっぱいにならない時（667など）は控え9枠を盤の下に1列。お金・店は左の列の下。盤は控えの段の上まで */
+   const rh3=60,g3=2,ahB3=H-by-pad-rh3-gap,s3b=Math.min(66,Math.floor((W-pad-64-gap-x0-8*g3)/9)),hW3=9*s3b+8*g3,goW3=W-pad-(x0+hW3)-gap,tB3=Math.floor(Math.min(ahB3/nr,(W-pad-x0)/nc));
+   if(tB3>=t3+3&&!window.M1NOB3)Object.assign(L,{mode:'B',b3:1,gap:g3,t:tB3,s:s3b,sh:rh3,x1:W-pad,ah:ahB3,rh:rh3,rowY:H-pad-rh3,
+    lcH:ah-92,moX:pad,moY:H-pad-88,moW:lw,moH:42,
+    hX:x0,hY:H-pad-rh3,hW:hW3,hH:rh3,hc:9,
+    shX:pad,shY:H-pad-42,shW:lw,shH:42,
+    goX:W-pad-goW3,goY:H-pad-rh3,goW:goW3,goH:rh3,
+    usB:pad+rh3+gap,ffX:W-pad-goW3,ffW:goW3});
+   else Object.assign(L,{mode:'A',t:t3,s:s3,sh:sh3,x1,ah,rw,
     lcH:ah-92,moX:pad,moY:H-pad-88,moW:lw,moH:42,
     hX:W-pad-rw,hY:by,hW:rw,hH:3*sh3+2*gap,hc:3,
     shX:pad,shY:H-pad-42,shW:lw,shH:42,
@@ -14948,6 +14956,9 @@ html.ph213.m1 #field#field{width:var(--mbh)!important;height:var(--mbw)!importan
 /* 左右の列の下地（盤の飾りの縁を隠す） */
 #mbgL1,#mbgR1{display:none}
 html.ph213.m1 #mbgL1,html.ph213.m1 #mbgR1{display:block;position:fixed;top:0;bottom:0;z-index:9;pointer-events:none;background:linear-gradient(90deg,#0c1018,#0f1522)}
+html.ph213.m1.mB3:not(.b213) #gob#gob#gob{font-size:15px!important;letter-spacing:-1px!important;white-space:nowrap!important;padding:0!important}
+html.ph213.m1.mB3:not(.b213) #gob#gob#gob::after{font-size:11px!important;letter-spacing:-.5px}
+html.ph213.m1.mB3:not(.b213) #mbgB1#mbgB1{left:calc(var(--mx0) - 3px);height:calc(var(--mhH) + var(--mpad) + 4px)}
 html.ph213.m1 #mbgL1{left:0;width:calc(var(--mx0) - 3px);box-shadow:3px 0 0 #1c2436,8px 0 14px #0008}
 html.ph213.m1 #mbgR1{left:calc(var(--mx1) + 3px);right:0;background:linear-gradient(270deg,#0c1018,#0f1522);box-shadow:-3px 0 0 #1c2436,-8px 0 14px #0008}
 /* 左の列：シナジー・技・アイテム（上）／お金・店（下） */
@@ -15083,7 +15094,7 @@ html.ph213.m1 body>.pop.pop>.x26{position:absolute!important;right:4px!important
    const bx=Math.round(L.gx-(MARG.l-MARG.dx)*t),by=L.gy;
    const V={'--mbx':bx,'--mby':by,'--mbw':bw,'--mbh':bh,'--mt':t,'--mx0':L.x0,'--mx1':L.x1,'--mpad':L.pad,'--mlw':L.lw,'--ms':L.s,'--msh':L.sh,'--mhf':Math.min(L.s,L.sh),'--mgap':L.gap,'--mcnt':L.cntH,'--mah':L.ah,'--mH':H,'--mW':W,
     '--mlcH':L.lcH,'--mmoX':L.moX,'--mmoY':L.moY,'--mmoW':L.moW,'--mmoH':L.moH,'--mhX':L.hX,'--mhY':L.hY,'--mhW':L.hW,'--mhH':L.hH,'--mshX':L.shX,'--mshY':L.shY,'--mshW':L.shW,'--mshH':L.shH,'--mgoX':L.goX,'--mgoY':L.goY,'--mgoW':L.goW,'--mgoH':L.goH,'--musB':L.usB,'--mffX':L.ffX,'--mffW':L.ffW};
-   for(const n in V)R.style.setProperty(n,V[n]+'px');R.style.setProperty('--mhc',String(L.hc));R.classList.toggle('mA',L.mode==='A');R.classList.toggle('mB',L.mode==='B');R.classList.toggle('mN',L.x1-L.x0<540);R.classList.toggle('goW',L.goW>70);R.classList.toggle('goN',L.goW<50);
+   for(const n in V)R.style.setProperty(n,V[n]+'px');R.style.setProperty('--mhc',String(L.hc));R.classList.toggle('mA',L.mode==='A');R.classList.toggle('mB',L.mode==='B');R.classList.toggle('mB3',!!L.b3);R.classList.toggle('mN',L.x1-L.x0<540);R.classList.toggle('goW',L.goW>70);R.classList.toggle('goN',L.goW<50);
    // 本体の (213) の変数も同じ盤に合わせる（盤の位置を使う他の物のため）
    R.style.setProperty('--pbx',bx+'px');R.style.setProperty('--pby',by+'px');R.style.setProperty('--pbw',bw+'px');R.style.setProperty('--pbh',bh+'px');
    R.classList.add('m1');{const d=Math.max(1,Math.round(devicePixelRatio||1));const m=Math.min(L.s,L.sh);R.style.setProperty('--mbf',NC()<=12?'1':String(Math.max(d,Math.floor((m-3)*d/32))/d))}
@@ -15149,10 +15160,10 @@ html.ph213.m1 body>.pop.pop>.x26{position:absolute!important;right:4px!important
      const bp=cs.backgroundPosition.split(' ').map(parseFloat);const ir=i.getBoundingClientRect();
      {/* 枠が1コマより高い時、上のコマの足先が見えないよう今のコマの上端から下だけ見せる */const fh=bs[0],T=((bp[1]%fh)+fh)%fh;const cp=T>0.5&&T<fh-0.5?'inset('+T.toFixed(2)+'px 0 0 0)':'';if(i.style.clipPath!==cp)i.style.clipPath=cp}
      // 今の倍率での絵の見える範囲（画面座標）。拡大縮小(scale)の前の位置で測る
-     const sc0=parseFloat(i.style.scale)||1;const oy=ir.bottom-(ir.bottom-ir.top)/sc0,ox=ir.left+((ir.right-ir.left)-(ir.right-ir.left)/sc0)/2;
-     const top=ir.bottom-0.86*bs[0]+b.y0*cpa,left=ox+bp[0]+b.x0*cpa,right=ox+bp[0]+b.x1*cpa,foot=oy+(ir.bottom-ir.top)/sc0,cx=ox+(ir.right-ir.left)/sc0/2;
+     const sc0=parseFloat(i.style.scale)||1,tx0=parseFloat(i.style.translate)||0;const oy=ir.bottom-(ir.bottom-ir.top)/sc0,ox=ir.left-tx0+((ir.right-ir.left)-(ir.right-ir.left)/sc0)/2;
+     const top=ir.bottom-0.86*bs[0]+b.y0*cpa,left=ox+bp[0]+b.x0*cpa,right=ox+bp[0]+b.x1*cpa,foot=oy+(ir.bottom-ir.top)/sc0,cx=ox+(ir.right-ir.left)/sc0/2;/* 絵の見える所を枠の真ん中へ（端末の画素単位で横にずらす） */const dx=Math.round(((cr.left+cr.right)/2-(left+right)/2)*d)/d;{const tv=Math.abs(dx)<0.01?'':dx.toFixed(3)+'px 0px';if(i.style.translate!==tv)i.style.translate=tv}
      const k=Math.max(1,Math.round(cpa*d));let j=k;const hs=c.querySelector(':scope>.hcs');const ST=hs&&hs.getBoundingClientRect().height>0?Math.ceil(hs.getBoundingClientRect().bottom-cr.top):0;
-     while(j>1){const r=j/k;if(foot-(foot-top)*r>=cr.top+ST-0.5&&cx-(cx-left)*r>=cr.left+0.5&&cx+(right-cx)*r<=cr.right-0.5)break;/* 絵は★の帯の下・枠の中に全部 */j--}
+     while(j>1){const r=j/k;if(foot-(foot-top)*r>=cr.top+ST-0.5&&cx+dx-(cx-left)*r>=cr.left+0.5&&cx+dx+(right-cx)*r<=cr.right-0.5)break;/* 絵は★の帯の下・枠の中に全部 */j--}
      c._m1j=j;c._m1k=k;const stv=(c.querySelector(':scope>.hcs')||{}).textContent||'';c._m1st=(stv.match(/★/g)||[]).length||1;
      const want=j===k?'':String(j/k);if(i.style.scale!==want){i.style.transformOrigin='50% 100%';i.style.scale=want}}
     {const cs2=[...document.querySelectorAll('#hand>.card')].filter(c=>c._m1j&&c.querySelector('.hface>i.i164'));for(const c of cs2){let j=c._m1j;for(const o of cs2)if(o._m1k===c._m1k)j=Math.min(j,o._m1j);/* 控えの子はみな同じ大きさ（★3が★1より小さく見えない） */if(j!==c._m1j){const i=c.querySelector('.hface>i.i164');const want=j===c._m1k?'':String(j/c._m1k);if(i.style.scale!==want){i.style.transformOrigin='50% 100%';i.style.scale=want}}}}

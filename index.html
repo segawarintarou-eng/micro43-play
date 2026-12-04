@@ -14959,6 +14959,13 @@ html.ph213.m1 #mbgL1,html.ph213.m1 #mbgR1{display:block;position:fixed;top:0;bot
 html.ph213.m1.mB3:not(.b213) #gob#gob#gob{font-size:15px!important;letter-spacing:-1px!important;white-space:nowrap!important;padding:0!important}
 html.ph213.m1.mB3:not(.b213) #gob#gob#gob::after{font-size:11px!important;letter-spacing:-.5px}
 html.ph213.m1.mB3w:not(.b213) #mbgB1#mbgB1#mbgB1{left:0}
+/* 戦闘中も控えの段を出したまま（TFTと同じ。触れない）。下の黒い帯をなくす（確認役 12-04） */
+html.ph213.m1.mB3.b213 body #handp#handp#handp{left:var(--mhX)!important;top:var(--mhY)!important;width:var(--mhW)!important;height:var(--mhH)!important;visibility:visible!important;display:block!important;pointer-events:none!important;opacity:1!important}
+html.ph213.m1.mB3.b213 body #handp#handp#handp *{pointer-events:none!important}
+html.ph213.m1.mB3.b213 #mbgB1#mbgB1#mbgB1{display:block;position:fixed;right:0;bottom:0;z-index:9;pointer-events:none;background:#0c1018;box-shadow:0 -3px 0 #1c2436,0 -8px 14px #0008;left:calc(var(--mx0) - 3px);height:calc(var(--mhH) + var(--mpad) + 4px)}
+html.ph213.m1.mB3w.b213 #mbgB1#mbgB1#mbgB1#mbgB1{left:0}
+html.ph213.m1.mB3.b213 #ff15#ff15#ff15{left:var(--mgoX)!important;right:auto!important;top:auto!important;width:var(--mgoW)!important;bottom:calc(var(--mpad) + var(--mgoH) / 2 + 1px)!important;height:calc(var(--mgoH) / 2 - 1px)!important;font-size:13px!important}
+html.ph213.m1.mB3.b213 #tdmgb#tdmgb#tdmgb{left:var(--mgoX)!important;right:auto!important;top:auto!important;width:var(--mgoW)!important;bottom:var(--mpad)!important;height:calc(var(--mgoH) / 2 - 1px)!important}
 html.ph213.m1.mB3:not(.b213) #mbgB1#mbgB1{left:calc(var(--mx0) - 3px);height:calc(var(--mhH) + var(--mpad) + 4px)}
 html.ph213.m1 #mbgL1{left:0;width:calc(var(--mx0) - 3px);box-shadow:3px 0 0 #1c2436,8px 0 14px #0008}
 html.ph213.m1 #mbgR1{left:calc(var(--mx1) + 3px);right:0;background:linear-gradient(270deg,#0c1018,#0f1522);box-shadow:-3px 0 0 #1c2436,-8px 0 14px #0008}

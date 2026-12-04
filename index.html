@@ -14913,7 +14913,15 @@ window.HADE={fixIcons,faceCrop,atkHit,skill,ougi,wzSkill,pasShow,faceFit,boom,ce
   const sB=Math.max(34,Math.min(rh,Math.floor((W-pad-goW-6-shW-6-x0-8*gap)/9)));
   const goHb=Math.min(56,Math.max(goW1,ah-(5*sh+4*gap)-gap));
   const L={W,H,by,pad,lw,gap,cntH,x0};
-  if(tB>tA){Object.assign(L,{mode:'B',t:tB,s:sB,sh:nc<=12?rh:sB,x1:x1B,ah:ahB,rh,rowY:H-pad-rh,
+  if(nc<=12&&!window.M1OLDBENCH){// A3：控えは右に 3列×3段、その下に開戦（横いっぱい）
+   const s3=58,rw=3*s3+2*gap,goH3=50,sh3=Math.min(96,Math.floor((ah-goH3-gap-2*gap)/3)),x1=W-pad-rw-pad;const t3=Math.floor(Math.min(ah/nr,(x1-x0)/nc));
+   Object.assign(L,{mode:'A',t:t3,s:s3,sh:sh3,x1,ah,rw,
+    lcH:ah-92,moX:pad,moY:H-pad-88,moW:lw,moH:42,
+    hX:W-pad-rw,hY:by,hW:rw,hH:3*sh3+2*gap,hc:3,
+    shX:pad,shY:H-pad-42,shW:lw,shH:42,
+    goX:W-pad-rw,goY:H-pad-goH3,goW:rw,goH:goH3,
+    usB:pad,ffX:W-pad-rw,ffW:rw})}
+  else if(tB>tA){Object.assign(L,{mode:'B',t:tB,s:sB,sh:nc<=12?rh:sB,x1:x1B,ah:ahB,rh,rowY:H-pad-rh,
     lcH:ahB,moX:pad,moY:H-pad-rh,moW:lw,moH:rh,
     hX:x0,hY:H-pad-rh,hW:9*sB+8*gap,hH:rh,hc:9,
     shX:W-pad-goW-6-shW,shY:H-pad-rh,shW,shH:rh,
@@ -14966,6 +14974,8 @@ html.ph213.m1.us213:not(.b213):not(.shop213) #mo213,html.ph213.m1.us213:not(.b21
 /* 店の板：開いても控えと開戦は見えたまま（店の板は左の列の右から右の列の左まで） */
 html.ph213.m1.shop213 body #handp#handp,html.ph213.m1.shop213 #gob{visibility:visible!important}
 html.ph213.m1.mA.shop213:not(.b213) body #tshopp#tshopp#tshopp{left:var(--mpad)!important;width:calc(var(--mx1) - var(--mpad))!important}
+/* 控え3列の時は、店は画面の横いっぱい（控えの下の方に重なってよい。名前が切れない） */
+html.ph213.m1.mA.mN.shop213:not(.b213) body #tshopp#tshopp#tshopp{width:calc(100vw - 2 * var(--mpad))!important;z-index:60!important}
 html.ph213.m1.mB.shop213 body #handp#handp,html.ph213.m1.mB.shop213 #gob{visibility:hidden!important}
 html.ph213.m1.shop213 #mo213,html.ph213.m1.shop213 #sh213{visibility:hidden!important}
 /* 戦闘：同じ場所・同じ大きさの盤。左の列にシナジー、右の列に×1とダメージ */
@@ -15060,7 +15070,7 @@ html.ph213.m1 body>.pop.pop>.x26{position:absolute!important;right:4px!important
  const last={k:'',km:0};
  function km(t,L){// キャラ：1ドット＝端末の k 画素（整数）。盤のマス(66ドット)の約1.5倍の濃さ
   const d=window.devicePixelRatio||1,T=t*d/66;const KB=(T>=.9?Math.max(1,Math.floor(T+.06)):window.F233OFF?([.75,2/3,.5,1/3,.25].find(v=>v<=T+.01)||.25):(T>=.62?1:T>=.31?.5:.25));
-  let k=Math.max(1,Math.round(T*(+window.M1K||(NC()<=12?1:2.4))));if(NC()<=12&&L){const sl=Math.min(L.s,L.sh);k=Math.max(1,Math.min(k,Math.floor((sl+4)*d/46)))}window.M1KD=k;return k/KB}
+  let k=Math.max(1,Math.round(T*(+window.M1K||(NC()<=12?1:2.4))));if(NC()<=12&&L){/* 盤・控え・戦闘で同じ倍率（本人 12-04 19時）。一番大きい控えの絵（★3、約78×72絵素）が控えの枠に入る倍率まで */k=Math.max(1,Math.min(k,Math.floor((L.s-1)*d/78),Math.floor((L.sh-11)*d/72)))}window.M1KD=k;return k/KB}
  let saveKM=null;
  function refit(){try{if(typeof pcEl==='object')for(const id in pcEl){const e=pcEl[id];if(e)e._ogkey=''}}catch(x){}}
  function tick(){try{
@@ -15137,12 +15147,16 @@ html.ph213.m1 body>.pop.pop>.x26{position:absolute!important;right:4px!important
      const bs=cs.backgroundSize.split(' ').map(parseFloat);if(!(bs[0]>0))continue;const n=Math.max(1,Math.round((bs[1]||bs[0])/bs[0]));const b=bbOf(m[1],n);if(!b||b.none){continue}
      const f=c.querySelector('.hface');const fr=f.getBoundingClientRect(),cr=c.getBoundingClientRect();const cpa=bs[0]/b.w;// CSS画素/絵素（今の倍率）
      const bp=cs.backgroundPosition.split(' ').map(parseFloat);const ir=i.getBoundingClientRect();
+     {/* 枠が1コマより高い時、上のコマの足先が見えないよう今のコマの上端から下だけ見せる */const fh=bs[0],T=((bp[1]%fh)+fh)%fh;const cp=T>0.5&&T<fh-0.5?'inset('+T.toFixed(2)+'px 0 0 0)':'';if(i.style.clipPath!==cp)i.style.clipPath=cp}
      // 今の倍率での絵の見える範囲（画面座標）。拡大縮小(scale)の前の位置で測る
      const sc0=parseFloat(i.style.scale)||1;const oy=ir.bottom-(ir.bottom-ir.top)/sc0,ox=ir.left+((ir.right-ir.left)-(ir.right-ir.left)/sc0)/2;
      const top=ir.bottom-0.86*bs[0]+b.y0*cpa,left=ox+bp[0]+b.x0*cpa,right=ox+bp[0]+b.x1*cpa,foot=oy+(ir.bottom-ir.top)/sc0,cx=ox+(ir.right-ir.left)/sc0/2;
      const k=Math.max(1,Math.round(cpa*d));let j=k;const hs=c.querySelector(':scope>.hcs');const ST=hs&&hs.getBoundingClientRect().height>0?Math.ceil(hs.getBoundingClientRect().bottom-cr.top):0;
      while(j>1){const r=j/k;if(foot-(foot-top)*r>=cr.top+ST-0.5&&cx-(cx-left)*r>=cr.left+0.5&&cx+(right-cx)*r<=cr.right-0.5)break;/* 絵は★の帯の下・枠の中に全部 */j--}
-     const want=j===k?'':String(j/k);if(i.style.scale!==want){i.style.transformOrigin='50% 100%';i.style.scale=want}}}}catch(x){}requestAnimationFrame(fit)};requestAnimationFrame(fit)}
+     c._m1j=j;c._m1k=k;const stv=(c.querySelector(':scope>.hcs')||{}).textContent||'';c._m1st=(stv.match(/★/g)||[]).length||1;
+     const want=j===k?'':String(j/k);if(i.style.scale!==want){i.style.transformOrigin='50% 100%';i.style.scale=want}}
+    {const cs2=[...document.querySelectorAll('#hand>.card')].filter(c=>c._m1j&&c.querySelector('.hface>i.i164'));for(const c of cs2){let j=c._m1j;for(const o of cs2)if(o._m1k===c._m1k)j=Math.min(j,o._m1j);/* 控えの子はみな同じ大きさ（★3が★1より小さく見えない） */if(j!==c._m1j){const i=c.querySelector('.hface>i.i164');const want=j===c._m1k?'':String(j/c._m1k);if(i.style.scale!==want){i.style.transformOrigin='50% 100%';i.style.scale=want}}}}
+   }}catch(x){}requestAnimationFrame(fit)};requestAnimationFrame(fit)}
 }catch(e){console.error('M1',e)}})();
 
 </script><script>
@@ -15408,7 +15422,7 @@ html.ph213.m1 body>.pop.pop>.x26{position:absolute!important;right:4px!important
    for(let y=0;y<H;y++){const yy=y%fh;for(let x=0;x<W;x++)if(d[(y*W+x)*4+3]>40){if(yy<y0)y0=yy;if(yy>y1)y1=yy;break}}
    for(let y=0;y<H;y++){const yy=y%fh;for(let x=W-1;x>=0;x--)if(d[(y*W+x)*4+3]>40){if(yy>y1)y1=yy;break}}
    BB[u]=y1<0?null:{t:y0/fh,b:(y1+1)/fh};if(window.__t286)requestAnimationFrame(window.__t286)}catch(e){BB[u]=null}};im.src=u;return null};
- const body=()=>{try{const html=document.documentElement;const st=document.getElementById('hand11');if(!html.classList.contains('ph213')&&st){const sb=st.getBoundingClientRect().bottom;
+ const body=()=>{try{const html=document.documentElement;const st=document.getElementById('hand11');if(!html.classList.contains('ph213')&&st){const hp287=document.getElementById('handp');/*(287) 確認役D1（456）：耳・頭が控えの枠の上の線（#handp の上の縁）を越えていた → 技の帯の下ではなく、控えの枠の上の線を上限にする*/const sb=(!window.F287OFF&&hp287)?Math.max(st.getBoundingClientRect().bottom,hp287.getBoundingClientRect().top):st.getBoundingClientRect().bottom;
    for(const c of document.querySelectorAll('#hand .card[data-src="bench"]')){const i=c.querySelector(':scope i.i164');if(!i)continue;const cs=getComputedStyle(i);const m=cs.backgroundImage.match(/url\("?([^")]+)"?\)/);if(!m)continue;
     const bs=cs.backgroundSize.split(' ');const bw=parseFloat(bs[0]),bh=parseFloat(bs[1]);if(!(bw>0&&bh>0))continue;const n=Math.max(1,Math.round(bh/bw));const key=m[1];if(i._u281!==key){i._u281=key;i._d281=0;i._n281=0;i.style.translate='';i.style.scale='';i.style.transformOrigin='';i.style.clipPath='';if(!window.F285OFF&&!BB[key])i.style.opacity='0'}const q=bb(m[1],n);if(!q){if(BB[key]===null&&i._t285==null)i._t285=setTimeout(()=>{i.style.opacity=''},1500);continue}
     if(i.style.opacity==='0'){i.style.opacity='';if(i._t285){clearTimeout(i._t285);i._t285=null}}

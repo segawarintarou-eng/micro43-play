@@ -10170,7 +10170,7 @@ html body #fx .wk19{rotate:none!important;width:calc(var(--u)*.3)!important;heig
    for(const it of p.querySelectorAll(':scope>.v7its,:scope>.stb'))if(it.offsetParent&&(it.childElementCount||it.textContent.trim())){const r=it.getBoundingClientRect();if(r.width&&r.bottom>r0.top-14&&r.top<r0.bottom+14){x1=Math.min(x1,r.left-ox);x2=Math.max(x2,r.right-ox);y1=Math.min(y1,r.top-o);y2=Math.max(y2,r.bottom-o)}}
    L.push({p,sc,x1,x2,y1,y2,off:0,dx:0})}
   const fr=document.getElementById('pcs').getBoundingClientRect(),top=Math.max(fr.top-16,(window.BOX26&&window.BOX26.T)||-1e9);/*V7.18 #4 上の行の子はHPバーを上の壁にかけて、頭を隠さない*/L.sort((a,b)=>b.y2-a.y2);const P=[];
-  for(const h of document.querySelectorAll('#pcs .pc .tw16hp')){const r=h.getBoundingClientRect();if(r.width)P.push({x1:r.left,x2:r.right,y1:r.top,y2:r.bottom,off:0,dx:0})}/*V7.18.1 GPT：HPバーが塔の屋根に重なる → 塔の上半分もよける*/for(const h of document.querySelectorAll('#pcs .pc>.tw16b')){const r=h.getBoundingClientRect();if(r.width)P.push({x1:r.left+r.width*.15,x2:r.right-r.width*.15,y1:r.top,y2:r.top+r.height*.55,off:0,dx:0})}
+  for(const h of document.querySelectorAll('#pcs .pc .tw16hp')){const r=h.getBoundingClientRect();if(r.width)P.push({x1:r.left-3,x2:r.right+3,y1:r.top-5,y2:r.bottom+3,off:0,dx:0})}/*(283) 置物E7：塔のバーの真上1pxに子のバーが乗って2本重なって見えた → 塔のバーの周りは4px空ける*//*V7.18.1 GPT：HPバーが塔の屋根に重なる → 塔の上半分もよける*/for(const h of document.querySelectorAll('#pcs .pc>.tw16b')){const r=h.getBoundingClientRect();if(r.width)P.push({x1:r.left+r.width*.15,x2:r.right-r.width*.15,y1:r.top,y2:r.top+r.height*.55,off:0,dx:0})}
   for(const b of L){
    const coll=(dx,dy)=>P.find(q=>b.x1+dx<q.x2+q.dx-2&&b.x2+dx>q.x1+q.dx+2&&b.y1+dy<q.y2+q.off&&b.y2+dy>q.y1+q.off);
    let dx=0,dy=0;
@@ -12424,7 +12424,7 @@ if(!window.F164OFF&&typeof WK26==='object'){(function(){const st=document.create
    o.style.backgroundImage=`url(${W[3]})`;o.style.backgroundSize=`${sw}px ${sh*n}px`;o.style.backgroundPositionX=px(bp[0])+'px';o.style.setProperty('--by164',(px(bp[1])+ex244)+'px');o.style.setProperty('--bh164',(sh*n)+'px');o.style.animation=`i164 ${n*ms}ms steps(${n}) infinite`;o.style.animationDelay=o.style.animationDelay||'0s';
    f.classList.add('h164');f.style.setProperty('background-image','none','important')}}catch(x){}}
  if(typeof renderAll==='function'){const _ra=renderAll;renderAll=function(...a){const r=_ra(...a);run();return r}}
- setInterval(run,700);
+ setInterval(run,700);window.__run164=run;/*(286) 控えが描き直された時、(281)の測りの前に絵を作る*/
 })()}
 // (165) 本人「アイテム何を持ってるかわかりやすく」：持ち物の絵を大きく明るく。戦闘中はHPバーのすぐ下に並べる（今は端の16pxで暗く、隠れていた）。
 //  完成品は金の縁、部品は白い縁。準備中は足元の下（星と重ならないよう少し下）に24px。F165OFF
@@ -14183,8 +14183,8 @@ html body #pcs#pcs#pcs .pc.ob2v.ob2d1.vault208.vault208 .tw16i::before{backgroun
 html body #pcs#pcs#pcs .pc.ob2v.ob2d2.vault208.vault208 .tw16i::before{background-image:var(--ob2v2),var(--ob2img)!important}
 /* 戦闘中は金庫も塔と同じく盤の拡大(--dz)に合わせる（金庫の絵のファイルにはこの1行が無く、戦闘中だけ金庫が小さく見えた） */
 html body.bat9 #pcs#pcs#pcs .pc.ob2v.vault208.vault208 .tw16i::before{width:calc(var(--u)*79/66*var(--dz,1.5))!important}
-html body #pcs .pc.ob2 .tw16hp{width:calc(var(--u)*1.3)!important;height:20px!important;border:2px solid #05070c!important;border-radius:4px!important;background:#2a3142!important;box-sizing:border-box!important;overflow:hidden;translate:0 calc(var(--u)*.5)!important}
-html body.bat9 #pcs .pc.ob2 .tw16hp{width:calc(var(--u)*1.3*var(--dz,1.5))!important;height:24px!important;translate:0 calc(var(--u)*.36*var(--dz,1.5))!important}
+html body #pcs .pc.ob2 .tw16hp{width:calc(var(--u)*1.3)!important;height:20px!important;border:2px solid #05070c!important;border-radius:4px!important;background:#2a3142!important;box-sizing:border-box!important;overflow:hidden;translate:0 var(--ob2hy,calc(var(--u)*.5))!important}
+html body.bat9 #pcs .pc.ob2 .tw16hp{width:calc(var(--u)*1.3*var(--dz,1.5))!important;height:24px!important;translate:0 var(--ob2hy,calc(var(--u)*.36*var(--dz,1.5)))!important}
 html body.bat9 #pcs .pc.ob2 .tw16hp>span{font-size:15px!important;line-height:16px!important}
 #twhp26>div>span{position:absolute!important;left:0!important;right:0!important;top:0!important;bottom:0!important;display:flex!important;align-items:center!important;justify-content:center!important;line-height:1!important;font-size:var(--ob2hpf,12px)!important}
 html body #pcs .pc.ob2 .tw16hp>i{position:absolute!important;left:0!important;top:0!important;bottom:0!important;border-radius:2px!important;background:linear-gradient(#a6ffc0,#22c55e 50%,#15803d)!important}
@@ -14229,7 +14229,7 @@ html body #pcs .pc.ob2.ob2land .tw16b{animation:ob2ld .28s cubic-bezier(.55,0,1,
 #ob3p .oc:not(.off):not(.lk):hover{border-color:#a9c4ff;transform:translateY(-2px)}
 #ob3p .oc.on{border-color:#ffd166;box-shadow:0 0 0 2px #ffd16666}
 #ob3p.cm{gap:3px;padding:4px}#ob3p.cm .oc{box-sizing:border-box;width:var(--cw);padding:4px 2px 6px}#ob3p.cm .oc>i{height:66px;background-size:calc(var(--sw)/2) calc(var(--sh)/2)}#ob3p.cm .oc>b{left:3px;top:3px;padding:2px 4px 2px 2px;font-size:16px}#ob3p.cm .oc>b::before{width:16px;height:16px}#ob3p.cm .oc>u{right:3px;top:3px;padding:2px 3px}#ob3p.cm .oc>p{white-space:normal;line-height:1.2;min-height:0}#ob3p.cm .oc>h4{font-size:16px}#ob3p.cm .oc>em{top:26px}
-#ob3p.cm2{display:none;grid-template-columns:repeat(3,var(--cw));gap:4px;padding:4px}#ob3p.cm2.on{display:grid}#ob3p.cm2 .oc{box-sizing:border-box;width:var(--cw);height:90px;display:grid;grid-template-columns:48px 1fr;grid-template-rows:auto 1fr;column-gap:4px;align-items:start;padding:22px 4px 4px 4px}#ob3p.cm2 .oc>i{grid-row:1/3;grid-column:1;width:48px;height:64px;background-size:calc(var(--sw)/2) calc(var(--sh)/2)}#ob3p.cm2 .oc>h4{grid-column:2;margin:0 0 1px;text-align:left;font-size:16px}#ob3p.cm2 .oc>p{grid-column:2;text-align:left;white-space:normal;font-size:16px;line-height:1.12;min-height:0}#ob3p.cm2 .oc>b{left:3px;top:2px;padding:1px 4px 1px 2px;font-size:16px}#ob3p.cm2 .oc>b::before{width:16px;height:16px}#ob3p.cm2 .oc>u{right:3px;top:2px;padding:1px 3px}#ob3p.cm2 .oc>em{top:22px}#ob3p.cm2 .oc.nw::after{top:-10px;left:auto;right:56px;transform:none}
+#ob3p.cm2{display:none;grid-template-columns:repeat(3,var(--cw));gap:4px;padding:4px}#ob3p.cm2.on{display:grid}#ob3p.cm2 .oc{box-sizing:border-box;width:var(--cw);height:90px;display:grid;grid-template-columns:48px 1fr;grid-template-rows:auto 1fr;column-gap:4px;align-items:start;padding:22px 4px 4px 4px}#ob3p.cm2 .oc>i{grid-row:1/3;grid-column:1;width:48px;height:64px;background-size:calc(var(--sw)/2) calc(var(--sh)/2)}#ob3p.cm2 .oc>h4{grid-column:2;margin:0 0 1px;text-align:left;font-size:16px}#ob3p.cm2 .oc>p{grid-column:2;text-align:left;white-space:normal;font-size:16px;line-height:1.12;min-height:0}#ob3p.cm2 .oc>b{left:3px;top:2px;padding:1px 4px 1px 2px;font-size:16px}#ob3p.cm2 .oc>b::before{width:16px;height:16px}#ob3p.cm2 .oc>u{right:3px;top:2px;padding:1px 3px}#ob3p.cm2 .oc>em{top:2px;left:50%;right:auto;transform:translateX(-50%);padding:2px 5px;line-height:16px;white-space:nowrap;border:1px solid #9fdcff;border-radius:5px;background:#000}#ob3p.cm2 .oc.nw::after{top:-10px;left:auto;right:56px;transform:none}
 #ob3p .oc.nw::after{content:"NEW";position:absolute;left:50%;transform:translateX(-50%);top:-14px;font:900 16px/1 system-ui,sans-serif;color:#1a1200;background:#ffd166;border:2px solid #000;border-radius:7px;padding:2px 5px}
 #ob2g>.r0{position:absolute;transform:translate(-50%,-50%);border-radius:50%;border:3px solid #e8222a;box-shadow:0 0 0 1px #000a,inset 0 0 0 1px #000a;background:repeating-linear-gradient(45deg,#ff2a2a40 0 6px,#ff2a2a14 6px 12px)}
 #ob2g>.r.sq{border-radius:12px}
@@ -14406,6 +14406,8 @@ const AU={};setInterval(()=>{try{const bat=!!inBat();const live={};if(bat)for(co
   let e=AU[o.u.id];if(!e||!e.isConnected){e=AU[o.u.id]=mk('ob3au',0,0);e.style.setProperty('--c',o.u.s?'#ff6b7a':'#5cc8ff')}e.style.left=c[0]+'px';e.style.top=c[1]+'px';e.style.width=e.style.height=R*c[2]+'px';live[o.u.id]=1}
  for(const id in AU)if(!live[id]){AU[id].remove();delete AU[id]}}catch(x){}},120);
 const BF={};let bfR=0;function bfLoop(){bfR=0;try{const bat=!!inBat();const live={};if(bat&&B&&B.G){const fl=objPcs().filter(o=>o.u.ob==='flag'&&o.u.hp>0);if(fl.length){const r=(OB.flag&&OB.flag.r)||2;each(B.G,(u,l,p)=>{if(!u||u.hp<=0||!isMon(u.k))return;const pe=pcEl[u.id];if(!pe)return;const q=pe.getBoundingClientRect();if(q.width<2)return;const fx=q.left+q.width/2,fy=q.bottom-q.height*.12;if(!fl.some(o=>{if(o.u.s!==u.s||dist(o.l,C.YP[o.p],l,C.YP[p])>r)return false;const c=cellAt(o.l,o.p);return !c||Math.hypot(fx-c[0],fy-c[1])<=r*c[2]*1.1}))return;if(!pe.classList.contains('ob3buf'))pe.classList.add('ob3buf');BF[u.id]=pe;live[u.id]=1})}}for(const id in BF)if(!live[id]){BF[id].classList.remove('ob3buf');delete BF[id]}if(bat)bfR=requestAnimationFrame(bfLoop)}catch(x){}}setInterval(()=>{try{if(!bfR&&inBat())bfR=requestAnimationFrame(bfLoop)}catch(x){}},200);
+// (E7) 445確認役×：盤が大きくなって(1マス132px)、置物のHPバーが u×0.5 下げで絵の台から離れて出た → 毎コマ、台の下端(絵の下+10)のすぐ下にバーを付ける
+function hpStick(){try{for(const e of document.querySelectorAll('#pcs .pc.ob2')){const hp=e.querySelector('.tw16hp'),ti=e.querySelector('.tw16i');if(!hp||!ti)continue;const qi=ti.getBoundingClientRect();if(qi.width<2||!ti.offsetWidth)continue;const k=qi.width/ti.offsetWidth;const qh=hp.getBoundingClientRect();const cs=getComputedStyle(hp).translate;const ty=cs&&cs!=='none'?parseFloat(cs.split(' ')[1]||'0')||0:0;const nat=qh.top-ty*k;const want=(qi.bottom+10*k+2-nat)/k;if(Math.abs(want-ty)>.5)e.style.setProperty('--ob2hy',want.toFixed(1)+'px')}}catch(x){}requestAnimationFrame(hpStick)}requestAnimationFrame(hpStick);
 window.OB2={fx3,setMode,tryAt:(l,p)=>{cellsMark(true);return tryAt(rects&&rects.find(o=>o.l===l&&o.p===p))},boom,coins,T};
 })()}catch(e){console.error('OB2',e)}}
 
@@ -14480,11 +14482,11 @@ function draw(o,u){const c=o.c,cu=cellU();
     const grow=Math.min(1,u/.12);const len=L*grow;
     for(const [k,cc,al] of [[1.6,c[2],.35],[.8,c[1],.8],[.28,c[0],1]]){cx.globalAlpha=e*al*(o.a||1);const w=o.w*k*(1+.15*Math.sin(o.t*60));const g=cx.createLinearGradient(0,-w/2,0,w/2);g.addColorStop(0,cc+'00');g.addColorStop(.5,cc);g.addColorStop(1,cc+'00');cx.fillStyle=g;cx.fillRect(0,-w/2,len,w)}
     cx.restore();break}
-  case 'bolt':{const e=u<.1?1:Math.max(0,1-(u-.1)/.9);if(!o.pts||o.t-o.rt>.05){o.rt=o.t;o.pts=jag(o.x,o.y,o.x1,o.y1,o.j||10)}
-    for(const [w,cc,al] of [[o.w*2.2,c[2],.5],[o.w,c[1],.9],[Math.max(1,o.w*.4),c[0],1]]){cx.globalAlpha=e*al;cx.strokeStyle=cc;cx.lineWidth=w;cx.lineJoin='miter';cx.beginPath();cx.moveTo(o.pts[0][0],o.pts[0][1]);for(const q of o.pts)cx.lineTo(q[0],q[1]);cx.stroke()}break}
-  case 'pillar':{const e=u<.12?u/.12:Math.max(0,1-(u-.12)/.88);const w=o.w*(u<.12?.4+.6*u/.12:1-.5*(u-.12));const top=o.y-o.h;
-    for(const [k,cc,al] of [[1,c[2],.35],[.6,c[1],.55],[.25,c[0],.75]]){cx.globalAlpha=e*al;const g=cx.createLinearGradient(0,top,0,o.y);g.addColorStop(0,cc+'00');g.addColorStop(.25,cc);g.addColorStop(1,cc);cx.fillStyle=g;cx.fillRect(o.x-w*k/2,top,w*k,o.h)}
-    disc(o.x,o.y,o.w*1.1,c,e*.9);break}
+  case 'bolt':{const e=u<.08?1:Math.max(0,1-(u-.08)/.5);if(!o.pts||o.t-o.rt>.05){o.rt=o.t;o.pts=jag(o.x,o.y,o.x1,o.y1,o.j||10)}
+    for(const [w,cc,al] of [[o.w*1.2,c[2],.3],[o.w*.55,c[1],.85],[Math.max(1,o.w*.22),c[0],1]]){cx.globalAlpha=e*al;cx.strokeStyle=cc;cx.lineWidth=w;cx.lineJoin='miter';cx.beginPath();cx.moveTo(o.pts[0][0],o.pts[0][1]);for(const q of o.pts)cx.lineTo(q[0],q[1]);cx.stroke()}break}
+  case 'pillar':{const e=u<.12?u/.12:Math.max(0,1-(u-.12)/.6);const w=Math.min(o.w,cu*.32)*(u<.12?.4+.6*u/.12:1-.5*(u-.12));const ph=Math.min(o.h,cu*(o.hole?1.8:1.7)),top=o.y-ph;
+    for(const [k,cc,al] of [[1,c[2],.22],[.6,c[1],.38],[.25,c[0],.5]]){cx.globalAlpha=e*al;const g=cx.createLinearGradient(0,top,0,o.y);g.addColorStop(0,cc+'00');g.addColorStop(.25,cc);if(o.hole){const f=Math.max(.3,1-o.hole/ph);g.addColorStop(f,cc);g.addColorStop(Math.min(1,f+.05),cc+'00');g.addColorStop(1,cc+'00')}else g.addColorStop(1,cc);cx.fillStyle=g;cx.fillRect(o.x-w*k/2,top,w*k,ph)}
+    disc(o.x,o.y,Math.min(o.w,cu*.32)*1.1,c,e*.7);break}
   case 'comet':{const e=Math.min(1,u);const x=o.x+(o.x1-o.x)*e,y=o.y+(o.y1-o.y)*e-(o.arc||0)*Math.sin(Math.PI*e);
     if(o.lx!=null){for(let i=0;i<4;i++)add({k:'dot',x:o.lx+(x-o.lx)*i/4+R(-1,1),y:o.ly+(y-o.ly)*i/4+R(-1,1),vx:R(-8,8),vy:R(-8,8),s:o.s*R(.4,.8),life:R(.18,.32),c,imp:0})}
     o.lx=x;o.ly=y;disc(x,y,o.s*2,c,1);break}
@@ -14532,20 +14534,20 @@ function fxImg(kind,el){const i=FXEL.indexOf(el);const key=kind+i;if(FXI[key])re
 let cv2=null,cx2=null,Q2=1;
 function ensure2(){if(!cv||!FR)return false;if(!cv2||!cv2.isConnected){cv2=document.createElement('canvas');cv2.id='hadefx';cv2.style.cssText='position:fixed;pointer-events:none;z-index:2901';document.body.appendChild(cv2);cx2=cv2.getContext('2d')}
   const dpr=window.devicePixelRatio||1;const w=Math.round(W*CP*dpr),h=Math.round(H*CP*dpr);if(cv2.width!==w||cv2.height!==h){cv2.width=w;cv2.height=h}Q2=dpr;cv2.style.left=cv.style.left;cv2.style.top=cv.style.top;cv2.style.width=cv.style.width;cv2.style.height=cv.style.height;return true}
-function fxs(kind,el,x,y,dl,dy){if(window.FXSOFF)return;el=FXEL.includes(el)?el:'x';const sp=FXSP[kind];const im=fxImg(kind,el);if(!im)return;let ov=0;const rr=cellU()*1.3;for(const q of P)if(q.k==='sh'&&Math.abs(q.x-x)<rr&&Math.abs(q.y-y-(dy||0))<rr)ov++;const ice=el==='氷'&&(kind==='hit'||kind==='skill');add({nm:1,k:'sh',kind,im,sc:el==='火'?(kind==='big'?.7:kind==='skill'?.85:1):ice?(kind==='hit'?.75:.7):el==='氷'&&kind==='big'?.85:1,N:sp[0],Z:sp[3],n:sp[1],x,y:y+(dy||0)+(ice?cellU()*.3:0),hy:ice&&kind==='skill'?.55:1,life:sp[1]*sp[2]/1000*(ice?.75:1),dl:dl||0,imp:1,al:kind==='ko'?1:(ice&&kind==='skill'?.8:1)*(nearCaster(x,y+(dy||0))?.4:1)*(kind==='big'?.8:ov>=2?.45:ov?.65:1)})}
+let FLAT=0,NOPIL=false;function fxs(kind,el,x,y,dl,dy){if(window.FXSOFF)return;el=FXEL.includes(el)?el:'x';const sp=FXSP[kind];const im=fxImg(kind,el);if(!im)return;let ov=0;const rr=cellU()*1.3;for(const q of P)if(q.k==='sh'&&Math.abs(q.x-x)<rr&&Math.abs(q.y-y-(dy||0))<rr)ov++;const LO=(el==='氷'||el==='土')&&kind!=='ko',SCT={'火':{big:.7,skill:.85},'氷':{hit:.75,skill:.7,big:.85},'土':{hit:.75,skill:.65,big:.6}};add({nm:1,k:'sh',kind,im,sc:((SCT[el]&&SCT[el][kind])||1)*(FLAT?.42:1),N:sp[0],Z:sp[3],n:sp[1],x,y:y+(dy||0)*(FLAT?.12:1)+(LO&&kind!=='big'?cellU()*.3:0),hy:FLAT?.42:LO&&kind==='skill'?.55:LO&&kind==='big'?.6:1,life:sp[1]*sp[2]/1000*(LO&&kind!=='big'?.75:1),dl:dl||0,imp:1,al:kind==='ko'?1:(LO&&kind==='skill'?.8:1)*(nearCaster(x,y+(dy||0))?.4:1)*(kind==='big'?.8:ov>=2?.45:ov?.65:1)})}
 function boom(x,y,el,s,dl){const c=PAL[el]||PAL.x,cu=cellU();s=s||1;dl=dl||0;
   if(!window.FXSOFF&&window.FXD){const kd=s>=1.6?'big':s>=.95?'skill':'hit';fxs(kd,el,x,y,dl,kd==='hit'?-cu*.1:kd==='big'?cu*.55:cu*.35);s*=.6}
   else add({k:'flash',x,y,r:cu*.62*Math.min(s,1.7),c,life:.22,dl,imp:1,a:.9});
   if(!window.FXD||window.FXSOFF)add({k:'ring',x,y,r0:cu*.2,r:cu*1.05*Math.min(s,1.8),w:cu*.14,c,life:.38,dl,imp:1,sy:.55});
-  const n=Math.round(14*s);for(let i=0;i<n;i++){const a=R(0,6.283),v=R(.6,1.6)*cu*3.2*s;
+  const n=FLAT?0:Math.round(14*s);for(let i=0;i<n;i++){const a=R(0,6.283),v=R(.6,1.6)*cu*3.2*s;
     add({k:'dot',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v*.6-cu*R(1,3),g:cu*9,dr:.9,s:R(1.4,2.6)*Math.min(1.4,s),life:R(.35,.65),c,dl,imp:1,sh:1})}
   if(el==='火')for(let i=0;i<Math.round(8*s);i++)add({k:'dot',x:x+R(-.4,.4)*cu*s,y,vx:R(-10,10),vy:-R(1.5,3.5)*cu,dr:.93,s:R(1,2),life:R(.5,.9),c,dl:dl+R(0,.1),imp:0});
-  if(el==='雷')add({k:'bolt',x:x+R(-.2,.2)*cu,y:y-cu*3.2,x1:x,y1:y,w:Math.max(1.5,cu*.13*s),c,life:.28,dl:Math.max(0,dl-.05),imp:1,j:9});
+  if(el==='雷')add({k:'bolt',x:x+R(-.2,.2)*cu,y:y-cu*1.8,x1:x,y1:y,w:Math.max(1.5,cu*.1*Math.min(s,1.4)),c,life:.28,dl:Math.max(0,dl-.05),imp:1,j:9});
   if(el==='水'||el==='氷')for(let i=0;i<Math.round(10*s);i++){const a=R(3.4,6.0);add({k:'dot',x,y,vx:Math.cos(a)*cu*R(1.5,3),vy:Math.sin(a)*cu*R(3,5),g:cu*14,s:R(1,2),life:R(.4,.7),c,dl,imp:0})}
   if(el==='氷'||(el==='水'&&s>=1.5))for(let i=0;i<5;i++)add({k:'shard',x:x+(i-2)*cu*.22*Math.min(s,1.6),y:y+cu*.35,h:cu*R(.6,1.1)*Math.min(s,1.6)*(i===2?1.4:1),w:cu*.16,c:PAL.氷,life:.75,dl:dl+Math.abs(i-2)*.03,imp:1});
   if(el==='草'||el==='風')for(let i=0;i<Math.round(8*s);i++)add({k:'leaf',x,y,r0:R(0,6.3),w:R(5,9),rad:cu*R(.3,.9)*s,up:cu*.6,c,life:R(.5,.8),dl,imp:0});
   if(el==='土')for(let i=0;i<Math.round(7*s);i++){const a=R(3.6,5.8);add({k:'dot',x,y,vx:Math.cos(a)*cu*R(1,2.4),vy:Math.sin(a)*cu*R(3,5),g:cu*16,s:R(2.2,3.4),life:R(.45,.7),c:['#fff0d0','#c08040','#6a4020'],dl,imp:0})}
-  if(el==='光')add({k:'pillar',x,y,w:cu*.55*s,h:cu*3.5,c,life:.45,dl,imp:1});
+  if(el==='光'&&!NOPIL)add({k:'pillar',x,y:y+cu*.3,w:cu*.28*Math.min(s,1.3),h:cu*1.8,hole:cu*.9,c,life:.4,dl,imp:1});
   if(el==='闇')add({k:'ring',x,y,r0:cu*1.4*s,r:cu*.1,w:cu*.25,c,life:.35,dl,imp:1,sy:.6})}
 const CASTS=[];function nearCaster(x,y){const now=performance.now(),r=cellU()*.9;for(let i=CASTS.length-1;i>=0;i--){const c=CASTS[i];if(now>c.t){CASTS.splice(i,1);continue}const q=unitXY(c.id);if(q&&Math.abs(q[0]-x)<r&&Math.abs(q[1]-y)<r)return true}return false}
 function castGlow(id,col){try{CASTS.push({id,t:performance.now()+700});const el=pcEl&&pcEl[id];if(!el)return;el.style.setProperty('--hcc',col);el.classList.remove('hdcast');void el.offsetWidth;el.classList.add('hdcast');clearTimeout(el._hdct);el._hdct=setTimeout(()=>el.classList.remove('hdcast'),720)}catch(z){}}
@@ -14579,7 +14581,7 @@ function skill(e){if(!ensure())return;const el0=(CK[e.k]&&CK[e.k].el)||'x';const
     add({k:'beam',x:sx,y:sy,x1:ex,y1:ey,w:cu*(big?.75:.55),c,life:.5,dl:t0,imp:1});{const n=Math.min(22,Math.round(L/cu*2));const px=-(ey-sy)/L,py=(ex-sx)/L;for(let i=0;i<n;i++){const t=i/n,v=R(.8,2.2)*cu*(Math.random()<.5?-1:1);add({k:'dot',x:sx+(ex-sx)*t,y:sy+(ey-sy)*t,vx:px*v,vy:py*v-cu*.5,g:el==='火'?-cu*2:cu*4,dr:.9,s:R(1.4,2.6),life:R(.3,.55),c,dl:t0+t*.07,imp:0})}}add({k:'comet',x:sx,y:sy,x1:ex,y1:ey,s:Math.max(3,cu*(big?.34:.26)),c,life:.07,dl:t0,imp:1});t0+=.06;
     let nb=0;for(const q of A){const d=Math.hypot(q.x-sx,q.y-sy)/L;if(nb<10&&(q.occ||nb<4)){nb++;boom(q.x,q.y,el,q.occ?(big?1.3:1.1):.7,t0+d*.08);if(q.occ)hitCell(q.l,q.p,t0+d*.08)}}}
   else if(sh==='all'||sh==='aall'||A.length>=6){// 全体：空から降らせる
-    for(const [i,q] of foes.entries()){const dl=i*.05;if(el==='雷'||el==='光')add({k:el==='雷'?'bolt':'pillar',x:q.x,y:el==='雷'?q.y-cu*5:q.y,x1:q.x,y1:q.y,w:el==='雷'?cu*.16:cu*.6,h:cu*4,c,life:.35,dl,imp:1,j:10});
+    for(const [i,q] of foes.entries()){const dl=i*.05;if(el==='雷'||el==='光')add({k:el==='雷'?'bolt':'pillar',x:q.x,y:el==='雷'?q.y-cu*2.2:q.y,x1:q.x,y1:q.y,w:el==='雷'?cu*.16:cu*.3,h:cu*1.6,c,life:.35,dl,imp:1,j:10});
       else add({k:'comet',x:q.x-cu*1.8,y:q.y-cu*4,x1:q.x,y1:q.y,s:Math.max(2,cu*.12),c,life:.22,dl,imp:1});boom(q.x,q.y,el,1.1,dl+.2);hitCell(q.l,q.p,dl+.2)}t0=.2}
   else{// 弾：撃った子から狙った所へ
     const d=Math.hypot(cxm-me[0],cym-me[1]);const tt=Math.max(.1,Math.min(.24,d/(cu*30)));const near=d<cu*1.4;
@@ -14730,7 +14732,7 @@ function ougi(e){if(!ensure())return;const O=(typeof OU73!=='undefined'&&OU73[e.
   const AL=(e.area||[]);setTimeout(()=>{try{spectacle(e.n,el,A,mx,my,me,c,cu);AL.forEach(([l,p],i)=>{hitCell(l,p,.3+i*.1);hitCell(l,p,.5+i*.1)});setTimeout(()=>shake(10,420),120)}catch(x){console.error(x)}},T*1000)}
 function spectacle(n,el,A,mx,my,side,c,cu){const dir=side<W/2?1:-1;
   if(n==='火'||n==='猛獣'&&0){A.forEach((q,i)=>{const dl=i*.11;add({k:'comet',x:q[0]-dir*cu*3,y:q[1]-cu*6,x1:q[0],y1:q[1],s:Math.max(5,cu*.55),c,life:.3,dl,imp:1});boom(q[0],q[1],el,2.4,dl+.3);if(window.FXSOFF||!window.FXD)add({k:'pillar',x:q[0],y:q[1]+cu*.2,w:cu*1.1,h:cu*2.6,c,life:.55,dl:dl+.3,imp:1});boom(q[0]+R(-.3,.3)*cu,q[1]+R(-.2,.2)*cu,el,1.3,dl+.45)})}
-  else if(n==='雷'){A.forEach((q,i)=>{const dl=i*.09;add({k:'bolt',x:q[0]+R(-.5,.5)*cu,y:-5,x1:q[0],y1:q[1],w:cu*.28,c,life:.42,dl,imp:1,j:14});boom(q[0],q[1],el,1.8,dl+.03);if(i>0)add({k:'bolt',x:A[i-1][0],y:A[i-1][1],x1:q[0],y1:q[1],w:cu*.14,c,life:.5,dl:dl+.05,imp:1,j:8})});add({k:'flash',x:mx,y:my,r:W*.6,c:['#ffffff','#fff8c0','#fff27a','#000'],life:.18,imp:1,a:.5})}
+  else if(n==='雷'){A.forEach((q,i)=>{const dl=i*.09;add({k:'bolt',x:q[0]+R(-.3,.3)*cu,y:q[1]-cu*2.2,x1:q[0],y1:q[1],w:cu*.28,c,life:.42,dl,imp:1,j:14});boom(q[0],q[1],el,1.8,dl+.03);if(i>0)add({k:'bolt',x:A[i-1][0],y:A[i-1][1],x1:q[0],y1:q[1],w:cu*.14,c,life:.5,dl:dl+.05,imp:1,j:8})});add({k:'flash',x:mx,y:my,r:W*.6,c:['#ffffff','#fff8c0','#fff27a','#000'],life:.18,imp:1,a:.3})}
   else if(n==='水'||n==='水生'&&0){add({k:'wave',x:dir>0?-cu*2:W+cu*2,x1:dir>0?W+cu*2:-cu*2,y0:0,y1:H,w:cu*.9,dir,c,life:.7,imp:1,keep:1});A.forEach((q,i)=>{const t=Math.abs(q[0]-(dir>0?0:W))/W*.7;boom(q[0],q[1],'氷',1.6,t);add({k:'ring',x:q[0],y:q[1],r0:cu*.9,r:cu*.6,w:cu*.25,c:PAL.氷,life:.8,dl:t+.1,imp:1,sy:.6})})}
   else if(n==='水生'){A.forEach((q,i)=>{for(let j=0;j<14;j++)add({k:'leaf',x:mx,y:my,r0:j/14*6.28,w:9,rad:cu*R(.6,1.9),up:0,c,life:1.0,dl:i*.01,imp:1})});
     for(let j=0;j<4;j++)add({k:'ring',x:mx,y:my,r0:cu*2.4,r:cu*.2,w:cu*.3,c,life:.6,dl:j*.15,imp:1,sy:.55});A.forEach((q,i)=>boom(q[0],q[1],'水',1.1,.5+i*.03))}
@@ -14742,7 +14744,7 @@ function spectacle(n,el,A,mx,my,side,c,cu){const dir=side<W/2?1:-1;
   else if(n==='小動物'){A.forEach((q,i)=>{for(let j=0;j<3;j++){const dl=i*.03+j*.07;const sx=side+dir*R(0,cu*2),sy=R(H*.2,H*.8);add({k:'comet',x:sx,y:sy,x1:q[0]+R(-.3,.3)*cu,y1:q[1]+R(-.3,.3)*cu,s:Math.max(2,cu*.14),c:PAL.土,life:.3,arc:cu*2.5,dl,imp:1});boom(q[0],q[1],'土',.8,dl+.3)}})}
   else if(n==='覇王'){add({k:'ring',x:side,y:H/2,r0:cu,r:W*1.1,w:cu*.6,c,life:.8,imp:1,sy:.5});add({k:'ring',x:side,y:H/2,r0:cu,r:W*1.1,w:cu*.3,c:PAL.光,life:.8,dl:.12,imp:1,sy:.5});
     A.forEach((q,i)=>{const t=Math.abs(q[0]-side)/W*.8;boom(q[0],q[1],'闇',1.3,t);for(let j=0;j<6;j++)add({k:'dot',x:q[0],y:q[1],vx:-dir*R(1,3)*cu,vy:-R(1,2)*cu,dr:.95,s:2,life:.6,c,dl:t+.1,imp:0})})}
-  else if(n==='光'||n==='伝説'){A.forEach((q,i)=>{const dl=i*.05;add({k:'pillar',x:q[0],y:q[1],w:cu*1.0,h:H*1.2,c,life:.7,dl,imp:1});boom(q[0],q[1],'光',1.5,dl+.05)});add({k:'flash',x:mx,y:my,r:W*.6,c:PAL.光,life:.25,imp:1,a:.45})}
+  else if(n==='光'||n==='伝説'){A.forEach((q,i)=>{const dl=i*.05;const up=A.some(r=>r!==q&&Math.abs(r[0]-q[0])<cu*.3&&q[1]-r[1]>cu*.4&&q[1]-r[1]<cu*1.8);if(!up)add({k:'pillar',x:q[0],y:q[1]+cu*.3,w:cu*.28,h:cu*1.8,hole:cu*.9,c,life:.45,dl,imp:1});FLAT=1;NOPIL=up;try{boom(q[0],q[1],'光',1.2,dl+.05)}finally{FLAT=0;NOPIL=false}});add({k:'flash',x:mx,y:my,r:W*.6,c:PAL.光,life:.25,imp:1,a:.45})}
   else if(n==='闇'){A.forEach((q,i)=>{const dl=i*.05;add({k:'ring',x:q[0],y:q[1],r0:cu*2.2,r:cu*.1,w:cu*.4,c,life:.45,dl,imp:1,sy:.6});boom(q[0],q[1],'闇',1.6,dl+.4)})}
   else A.forEach((q,i)=>boom(q[0],q[1],el,1.6,i*.08))}
 // ---- 通常攻撃の当たり（メイプル規格：体の幅の2〜2.5倍・0.2〜0.3秒・芯は体の0.5倍まで・1つの攻撃は1つの色味）----
@@ -14781,7 +14783,7 @@ function lbTick(now){const keep=[],placed=[];const fr=FR||{left:0,top:0,width:in
     if(!o.w){o.w=o.d.offsetWidth;o.h=o.d.offsetHeight}
     const u=t/o.life;const a=u<.1?u/.1:u>.82?(1-u)/.18:1;const pop=u<.1?1.3-.3*u/.1:1;const rise=u>.82?(u-.82)*60:0;
     let x=Math.max(fr.left+o.w/2+2,Math.min(fr.left+fr.width-o.w/2-2,o.lx)),y=o.ly+o.dy-rise;
-    if(window.F257OFF){for(let k=0;k<3;k++){let moved=false;for(const q of placed){if(Math.abs(q.x-x)<(q.w+o.w)/2+2&&Math.abs(q.y-y)<(q.h+o.h)/2+1){y=q.y-(q.h+o.h)/2-2;moved=true}}if(!moved)break}}else{const yt=fr.top+o.h+2;if(!o.fix&&y<yt)y=yt;if(!window.F268OFF&&!o.fix){const BR=window.__br268&&window.__br268.t===now?window.__br268.r:(window.__br268={t:now,r:[...document.querySelectorAll('#pcs .pc:not(.dead)>.tbar')].map(e=>e.getBoundingClientRect()).filter(r=>r.width>4)}).r;const ov=()=>BR.find(r=>Math.min(x+o.w/2,r.right)-Math.max(x-o.w/2,r.left)>1&&Math.min(y,r.bottom)-Math.max(y-o.h,r.top)>1);let r1=ov();if(r1){y=r1.top-3;if(ov()){o.d.style.opacity=0;keep.push(o);continue}}}if(!window.F268OFF&&!o.fix){const BR=window.__br268&&window.__br268.t===now?window.__br268.r:(window.__br268={t:now,r:[...document.querySelectorAll('#pcs .pc:not(.dead)>.tbar')].map(e=>e.getBoundingClientRect()).filter(r=>r.width>4)}).r;const ov=()=>BR.find(r=>Math.min(x+o.w/2,r.right)-Math.max(x-o.w/2,r.left)>1&&Math.min(y,r.bottom)-Math.max(y-o.h,r.top)>1);let r1=ov();if(r1){y=r1.top-3;if(ov()){o.d.style.opacity=0;keep.push(o);continue}}}if(!window.F268OFF&&!o.fix){const BR=window.__br268&&window.__br268.t===now?window.__br268.r:(window.__br268={t:now,r:[...document.querySelectorAll('#pcs .pc:not(.dead)>.tbar')].map(e=>e.getBoundingClientRect()).filter(r=>r.width>4)}).r;const ov=()=>BR.find(r=>Math.min(x+o.w/2,r.right)-Math.max(x-o.w/2,r.left)>1&&Math.min(y,r.bottom)-Math.max(y-o.h,r.top)>1);let r1=ov();if(r1){y=r1.top-3;if(ov()){o.d.style.opacity=0;keep.push(o);continue}}}let hit=false;for(const q of placed){if(Math.abs(q.x-x)<(q.w+o.w)/2+2&&Math.abs(q.y-y)<(q.h+o.h)/2+1){hit=true;break}}if(hit){o.d.style.opacity=0;keep.push(o);continue}}
+    if(window.F257OFF){for(let k=0;k<3;k++){let moved=false;for(const q of placed){if(Math.abs(q.x-x)<(q.w+o.w)/2+2&&Math.abs(q.y-y)<(q.h+o.h)/2+1){y=q.y-(q.h+o.h)/2-2;moved=true}}if(!moved)break}}else{const yt=fr.top+o.h+2;if(!o.fix&&y<yt)y=yt;if(!window.F268OFF&&!o.fix){const BR=window.__br268&&window.__br268.t===now?window.__br268.r:(window.__br268={t:now,r:[...document.querySelectorAll('#pcs .pc:not(.dead)>.tbar')].map(e=>e.getBoundingClientRect()).filter(r=>r.width>4)}).r;const ov=()=>BR.find(r=>Math.min(x+o.w/2,r.right)-Math.max(x-o.w/2,r.left)>1&&Math.min(y,r.bottom)-Math.max(y-o.h,r.top)>1);let r1=ov();if(r1){y=r1.top-3;if(ov()){o.d.style.opacity=0;keep.push(o);continue}}}if(!window.F268OFF&&!o.fix){const BR=window.__br268&&window.__br268.t===now?window.__br268.r:(window.__br268={t:now,r:[...document.querySelectorAll('#pcs .pc:not(.dead)>.tbar')].map(e=>e.getBoundingClientRect()).filter(r=>r.width>4)}).r;const ov=()=>BR.find(r=>Math.min(x+o.w/2,r.right)-Math.max(x-o.w/2,r.left)>1&&Math.min(y,r.bottom)-Math.max(y-o.h,r.top)>1);let r1=ov();if(r1){y=r1.top-3;if(ov()){o.d.style.opacity=0;keep.push(o);continue}}}if(!window.F268OFF&&!o.fix){const BR=window.__br268&&window.__br268.t===now?window.__br268.r:(window.__br268={t:now,r:[...document.querySelectorAll('#pcs .pc:not(.dead)>.tbar')].map(e=>e.getBoundingClientRect()).filter(r=>r.width>4)}).r;const ov=()=>BR.find(r=>Math.min(x+o.w/2,r.right)-Math.max(x-o.w/2,r.left)>1&&Math.min(y,r.bottom)-Math.max(y-o.h,r.top)>1);let r1=ov();if(r1){y=r1.top-3;if(ov()){o.d.style.opacity=0;keep.push(o);continue}}}if(!window.F268OFF&&!o.fix){const BR=window.__br268&&window.__br268.t===now?window.__br268.r:(window.__br268={t:now,r:[...document.querySelectorAll('#pcs .pc:not(.dead)>.tbar')].map(e=>e.getBoundingClientRect()).filter(r=>r.width>4)}).r;const ov=()=>BR.find(r=>Math.min(x+o.w/2,r.right)-Math.max(x-o.w/2,r.left)>1&&Math.min(y,r.bottom)-Math.max(y-o.h,r.top)>1);let r1=ov();if(r1){y=r1.top-3;if(ov()){o.d.style.opacity=0;keep.push(o);continue}}}if(!window.F268OFF&&!o.fix){const BR=window.__br268&&window.__br268.t===now?window.__br268.r:(window.__br268={t:now,r:[...document.querySelectorAll('#pcs .pc:not(.dead)>.tbar')].map(e=>e.getBoundingClientRect()).filter(r=>r.width>4)}).r;const ov=()=>BR.find(r=>Math.min(x+o.w/2,r.right)-Math.max(x-o.w/2,r.left)>1&&Math.min(y,r.bottom)-Math.max(y-o.h,r.top)>1);let r1=ov();if(r1){y=r1.top-3;if(ov()){o.d.style.opacity=0;keep.push(o);continue}}}if(!window.F268OFF&&!o.fix){const BR=window.__br268&&window.__br268.t===now?window.__br268.r:(window.__br268={t:now,r:[...document.querySelectorAll('#pcs .pc:not(.dead)>.tbar')].map(e=>e.getBoundingClientRect()).filter(r=>r.width>4)}).r;const ov=()=>BR.find(r=>Math.min(x+o.w/2,r.right)-Math.max(x-o.w/2,r.left)>1&&Math.min(y,r.bottom)-Math.max(y-o.h,r.top)>1);let r1=ov();if(r1){y=r1.top-3;if(ov()){o.d.style.opacity=0;keep.push(o);continue}}}let hit=false;for(const q of placed){if(Math.abs(q.x-x)<(q.w+o.w)/2+2&&Math.abs(q.y-y)<(q.h+o.h)/2+1){hit=true;break}}if(hit){o.d.style.opacity=0;keep.push(o);continue}}
     placed.push({x,y,w:o.w,h:o.h});o.d.style.transform=`translate(${Math.round(x-o.w/2)}px,${Math.round(y-o.h)}px) scale(${pop.toFixed(3)})`;o.d.style.opacity=a.toFixed(3);keep.push(o)}
   LBS=keep;if(LBS.length)requestAnimationFrame(lbTick);else lbRun=false}
 function glowUnit(id,col,ms){const el=pcEl&&pcEl[id];if(!el)return;el.style.setProperty('--hc',col);el.classList.remove('hdcast');void el.offsetWidth;el.classList.add('hdcast');clearTimeout(el._hdc);el._hdc=setTimeout(()=>el.classList.remove('hdcast'),ms||600)}
@@ -14990,7 +14992,7 @@ html.ph213.m1 #mures22 *{white-space:nowrap!important}
 html.ph213.m1 #mures22 .hd b{font-size:24px!important}
 /* A：出撃の数は開戦のボタンの中に */
 html.ph213.m1.mB body #handp#handp#handp .hdl{display:none!important}
-html.ph213.m1.mB:not(.b213) #gob#gob::after{position:static!important;inset:auto!important;transform:none!important;translate:none!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;text-shadow:none!important;font:800 12px/1.1 'M PLUS 1p',system-ui,sans-serif!important;color:#3a2a00!important;opacity:1!important}
+html.ph213.m1:not(.b213) #gob#gob::after{position:static!important;inset:auto!important;transform:none!important;translate:none!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;text-shadow:none!important;font:800 12px/1.1 'M PLUS 1p',system-ui,sans-serif!important;color:#3a2a00!important;opacity:1!important}
 html.ph213.m1.mB:not(.b213) #gob#gob{padding:0!important;justify-content:center!important;align-items:center!important;overflow:visible!important;font-size:17px!important}
 html.ph213.m1:not(.b213) #gob#gob{flex-direction:column!important;gap:0!important;line-height:1.05!important}
 html.ph213.m1:not(.b213) #gob#gob::after{content:attr(data-m1c);display:block;font:800 12px/1.1 'M PLUS 1p',system-ui,sans-serif;color:#3a2a00}
@@ -15033,7 +15035,7 @@ html.ph213.m1 .wi74.wi74 img,html.ph213.m1 .wi74.wi74 .ic185w{width:11px!importa
 html.ph213.m1 #rl24 .fb24{display:none!important}
 html.ph213.m1 #field .cell.cell{box-shadow:inset 0 0 0 1px rgba(16,32,22,.06)!important}
 html.ph213.m1 #field .cell.gap22{box-shadow:none!important}
-html.ph213.m1 body #handp#handp#handp #hand>.card{overflow-x:clip!important;overflow-y:visible!important}
+html.ph213.m1 body #handp#handp#handp #hand>.card{overflow:clip!important}
 html.ph213.m1 #trr .w,html.ph213.m1 #txp .w{white-space:nowrap!important;letter-spacing:-.5px}
 html.ph213.m1 #trr,html.ph213.m1 #txp{min-width:0!important;padding-left:2px!important;padding-right:2px!important}
 html.ph213.m1.mA:not(.b213):not(.goW) #gob#gob{font-size:15px!important;letter-spacing:-1px;white-space:nowrap!important}
@@ -15124,6 +15126,22 @@ html.ph213.m1 body>.pop.pop>.x26{position:absolute!important;right:4px!important
    for(const id in pcEl){const e=pcEl[id];if(!e||!e.isConnected||e.classList.contains('tf20')||e.classList.contains('bigpc'))continue;const i=e.querySelector(':scope>.spr>.k187>i');if(!i)continue;
     const m=getComputedStyle(i).backgroundImage.match(/url\("?([^")]+)"?\)/);if(!m)continue;const w0=nw(m[1]);if(!w0)continue;const r=i.getBoundingClientRect();if(!(r.width>1))continue;
     const s0=parseFloat(i.style.scale)||1;const base=r.width/w0/s0;if(!(base>0))continue;const want=Math.round(S/base*1000)/1000;if(Math.abs(want-s0)>.004){i.style.transformOrigin='50% 70%';i.style.scale=String(want)}}}}catch(x){}requestAnimationFrame(step)};requestAnimationFrame(step)}
+
+ // (M1-fit) 控えの絵：絵の見えている上端・左右を画像から測り（全コマの合計）、枠（カード）の中に収まる一番大きい j（端末画素/絵素、整数、盤の k 以下）を選び、足元（絵の箱の下端）を軸に j/k 倍。M1FITOFF で止まる
+ if(!window.M1FITOFF){const BB={};const bbOf=(u,n)=>{const key=u+'|'+n;if(BB[key]!==undefined)return BB[key];BB[key]=null;const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const g=c.getContext('2d');g.drawImage(im,0,0);const D=g.getImageData(0,0,c.width,c.height).data;const fh=c.height/n;let x0=1e9,y0=1e9,x1=-1,y1=-1;
+    for(let y=0;y<c.height;y++){const yy=y%fh;for(let x=0;x<c.width;x++)if(D[(y*c.width+x)*4+3]>40){if(x<x0)x0=x;if(x>x1)x1=x;if(yy<y0)y0=yy;if(yy>y1)y1=yy}}
+    BB[key]=x1<0?{none:1}:{x0,x1:x1+1,y0,y1:y1+1,w:c.width,fh}}catch(x){BB[key]={none:1}}};im.onerror=()=>{BB[key]={none:1}};im.src=u;return null};
+  const fit=()=>{try{if(R.classList.contains('ph213')&&R.classList.contains('m1')){const d=window.devicePixelRatio||1;const K=window.M1KD||Math.round(d);
+    for(const c of document.querySelectorAll('#hand>.card')){const i=c.querySelector('.hface>i.i164');if(!i)continue;const cs=getComputedStyle(i);const m=cs.backgroundImage.match(/url\("?([^")]+)"?\)/);if(!m)continue;
+     const bs=cs.backgroundSize.split(' ').map(parseFloat);if(!(bs[0]>0))continue;const n=Math.max(1,Math.round((bs[1]||bs[0])/bs[0]));const b=bbOf(m[1],n);if(!b||b.none){continue}
+     const f=c.querySelector('.hface');const fr=f.getBoundingClientRect(),cr=c.getBoundingClientRect();const cpa=bs[0]/b.w;// CSS画素/絵素（今の倍率）
+     const bp=cs.backgroundPosition.split(' ').map(parseFloat);const ir=i.getBoundingClientRect();
+     // 今の倍率での絵の見える範囲（画面座標）。拡大縮小(scale)の前の位置で測る
+     const sc0=parseFloat(i.style.scale)||1;const oy=ir.bottom-(ir.bottom-ir.top)/sc0,ox=ir.left+((ir.right-ir.left)-(ir.right-ir.left)/sc0)/2;
+     const top=ir.bottom-0.86*bs[0]+b.y0*cpa,left=ox+bp[0]+b.x0*cpa,right=ox+bp[0]+b.x1*cpa,foot=oy+(ir.bottom-ir.top)/sc0,cx=ox+(ir.right-ir.left)/sc0/2;
+     const k=Math.max(1,Math.round(cpa*d));let j=k;
+     while(j>1){const r=j/k;if(cr.top-(foot-(foot-top)*r)<=Math.min(12,Math.max(8,.19*(foot-top)*r))&&cx-(cx-left)*r>=cr.left-16&&cx+(right-cx)*r<=cr.right+16)break;/* 少しのはみ出しは枠で切る */j--}
+     const want=j===k?'':String(j/k);if(i.style.scale!==want){i.style.transformOrigin='50% 100%';i.style.scale=want}}}}catch(x){}requestAnimationFrame(fit)};requestAnimationFrame(fit)}
 }catch(e){console.error('M1',e)}})();
 
 </script><script>
@@ -15256,10 +15274,11 @@ html.ph213.m1 body>.pop.pop>.x26{position:absolute!important;right:4px!important
  setInterval(run,300)})();
 // (248) 盤の線：5×9にした時、2・3・6・7列目（古い盤の「間」gap22）だけ線が消えていた → 全部のマスに線
 (function(){const st=document.createElement('style');st.textContent='html body:not(.bat9) #field#field .cell.o0.gap22.gap22{box-shadow:rgba(16,32,22,.44) 0 0 0 1px inset!important}html body:not(.bat9) #field#field .cell.o1.gap22.gap22{box-shadow:rgba(16,32,22,.25) 0 0 0 1px inset!important}';document.head.appendChild(st)})();
+// (280) 置物担当のA5測定（438、52試合）：軍旗を列0に置くと半径2が戦う所に届かず置物なしに35%で負ける→一番前の列なら53%。AIの軍旗と泉は自陣の一番前の列に置く（塔はそのまま、値は変えない）。F280OFF
 // (249) 対戦担当の報告：obSpot の行が [4,5,3,6,2,7,1,8,0,9]・塔の列5のままで、5行の盤だと G.cell[5] を読んで落ちる（AIが塔を買う時）。
 //  行は 0〜C.L-1 を真ん中から、列は自陣（C.OWN）の中：塔は前から2列目、金庫は一番後ろ。F249OFF
 (function(){if(typeof obSpot!=='function')return;const _o=obSpot;
- const spot=(G,s,k,avoid)=>{const P=C.P,L=C.L,O=C.OWN||Math.floor(P/2);const col=k==='tw'?Math.max(0,O-2):0;const p0=s?P-1-col:col;const mid=Math.floor(L/2);const rows=[mid];for(let d=1;d<L;d++){if(mid-d>=0)rows.push(mid-d);if(mid+d<L)rows.push(mid+d)}
+ const spot=(G,s,k,avoid)=>{const P=C.P,L=C.L,O=C.OWN||Math.floor(P/2);const col=k==='tw'?Math.max(0,O-2):(!window.F280OFF&&(k==='flag'||k==='fount'))?Math.max(0,O-1):0;const p0=s?P-1-col:col;const mid=Math.floor(L/2);const rows=[mid];for(let d=1;d<L;d++){if(mid-d>=0)rows.push(mid-d);if(mid+d<L)rows.push(mid+d)}
   const obs=(G.ob&&G.ob[s])||[];const near=(l,p)=>obs.some(o=>Math.abs(o.l-l)<=1&&Math.abs(o.p-p)<=1);const own=(l,p)=>G.own&&G.own[l]?G.own[l][p]===s:(s===0?p<O:p>=P-O);
   for(const dp of [0,-1,1,-2,2,-3,3]){const p=s?p0-dp:p0+dp;if(p<0||p>=P)continue;if(s===0?p>=O:p<P-O)continue;for(const l of rows){if(G.cell[l][p])continue;if(obs.some(o=>o.l===l&&o.p===p))continue;if(avoid&&near(l,p))continue;if(!own(l,p))continue;return [l,p]}}return null};
  obSpot=window.obSpot=function(G,s,k){if(window.F249OFF)return _o(G,s,k);try{return spot(G,s,k,true)||spot(G,s,k,false)}catch(e){return null}}})();
@@ -15295,6 +15314,10 @@ html.ph213.m1 body>.pop.pop>.x26{position:absolute!important;right:4px!important
    if(!window.F259OFF)for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=L[i],b=L[j];const M=window.F271OFF?0:1;const hh=(a.h+b.h)/2;if(Math.abs(a.y-b.y)>=hh+1+M*4)continue;const dx=Math.abs(a.cx-b.cx);const hw=(a.w+b.w)/2;if(dx>=hw+3+M*6)continue;
      if(M&&dx<hw*.45){const up=a.y<=b.y?a:b,lo=up===a?b:a;const need=Math.ceil(hh+4-(lo.y-up.y));const room=Math.max(0,up.y-ft);if(need>0&&need<=Math.min(room,hh+6)){up.d-=need;up.y-=need;continue}if(need<=0)continue}
      const k=Math.max(.3,Math.min(1,(dx-3-M*6)/hw));a.s=Math.min(a.s,k);b.s=Math.min(b.s,k)}
+   // (284) 置物担当（452 15番）：戦闘中、塔の横・後ろに来た子のバーが塔の「60」のバーに横から食い込む／下に隠れる。この並べ直しが塔のバーを相手にしていなかった → 塔のバーは動かない壁として、重なる子のバーは上（だめなら下）へ4px空けて逃がす。F284OFF
+   if(!window.F284OFF){const TB=[...document.querySelectorAll('#pcs .pc .tw16hp')].filter(h=>!h.classList.contains('h38')&&h.offsetParent).map(h=>h.getBoundingClientRect()).filter(r=>r.width>4);
+    if(TB.length)for(const o of L)for(let it=0;it<3;it++){const hw2=o.w*o.s/2,l=o.cx-hw2,rr=o.cx+hw2;const T=TB.find(q=>Math.min(rr,q.right+6)-Math.max(l,q.left-6)>0&&Math.min(o.y+o.h,q.bottom+4)-Math.max(o.y,q.top-4)>0);if(!T)break;
+     const up=Math.ceil(o.y+o.h-(T.top-4)),dn=Math.ceil(T.bottom+4-o.y);if(o.y-up>=ft&&up<=dn+o.h){o.d-=up;o.y-=up}else{o.d+=dn;o.y+=dn}}}
    for(const o of L){const s=+o.s.toFixed(2);if(o.d!==o.cy){o.t._ty258=o.d;if(!o.d)o.t.style.removeProperty('translate');else{if(o.t._bt258==null){o.t.style.removeProperty('translate');o.t._bt258=getComputedStyle(o.t).translate}const bt=String(o.t._bt258||'none').split(' ');o.t.style.setProperty('translate',(bt[0]&&bt[0]!=='none'?bt[0]:'0px')+' calc('+(bt[1]||'0px')+' + '+o.d+'px)','important')}}if(s!==o.cs){o.t._sc259=s;o.t.style.scale=s<1?(s+' 1'):''}}
    if(!window.F270OFF){const BR=L.map(o=>o.t.getBoundingClientRect()).filter(r=>r.width>4);const hit=q=>BR.find(r=>Math.min(q.right,r.right+2)-Math.max(q.left,r.left-2)>1&&Math.min(q.bottom,r.bottom+2)-Math.max(q.top,r.top-2)>1);
     const BD=window.F279OFF?[]:L.map(o=>{const sp=o.t.parentElement&&o.t.parentElement.querySelector(':scope>.spr .k187>i');if(!sp)return null;const r=sp.getBoundingClientRect();return r.width>4?{left:r.left+r.width*.3,right:r.right-r.width*.3,top:r.top+r.height*.4,bottom:r.bottom-r.height*.15}:null}).filter(Boolean);
@@ -15377,6 +15400,43 @@ html.ph213.m1 body>.pop.pop>.x26{position:absolute!important;right:4px!important
 //    札が他の子の体（絵の真ん中）にかかる時は、その札を出さない（(270)の中）。F279OFF
 (function(){if(window.F279OFF||typeof v7cells!=='function')return;const st=document.createElement('style');st.textContent='body.hdou #fx>svg.tl74,body.hdou #v7svg .v7z274{display:none!important}';document.head.appendChild(st);
  const _v=v7cells;v7cells=function(cells,c){try{if(cells&&cells.length>=3&&/66$/.test(String(c||''))&&String(c).length===9)return}catch(x){}return _v(cells,c)}})();
+// (281) 確認役D1（445）：★3など大きい子が控えにいると、頭や尻尾が控えの枠から出て上の「技」の帯（#hand11）にかかった
+//  → 控えの絵（i.i164）の実際の上端を画像から測り、帯にかかる時はまず下へずらす（足元が札の下端を越えない範囲）。それでも入らない時は原画の1倍（表示0.5、整数倍のまま）にする。PCだけ。F281OFF
+(function(){if(window.F281OFF)return;const BB={};
+ const bb=(u,n)=>{if(BB[u]!==undefined)return BB[u];BB[u]=null;const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.drawImage(im,0,0);const d=g.getImageData(0,0,c.width,c.height).data;const W=im.width,H=im.height,fh=H/n;let y0=1e9,y1=-1;
+   for(let y=0;y<H;y++){const yy=y%fh;for(let x=0;x<W;x++)if(d[(y*W+x)*4+3]>40){if(yy<y0)y0=yy;if(yy>y1)y1=yy;break}}
+   for(let y=0;y<H;y++){const yy=y%fh;for(let x=W-1;x>=0;x--)if(d[(y*W+x)*4+3]>40){if(yy>y1)y1=yy;break}}
+   BB[u]=y1<0?null:{t:y0/fh,b:(y1+1)/fh};if(window.__t286)requestAnimationFrame(window.__t286)}catch(e){BB[u]=null}};im.src=u;return null};
+ const body=()=>{try{const html=document.documentElement;const st=document.getElementById('hand11');if(!html.classList.contains('ph213')&&st){const sb=st.getBoundingClientRect().bottom;
+   for(const c of document.querySelectorAll('#hand .card[data-src="bench"]')){const i=c.querySelector(':scope i.i164');if(!i)continue;const cs=getComputedStyle(i);const m=cs.backgroundImage.match(/url\("?([^")]+)"?\)/);if(!m)continue;
+    const bs=cs.backgroundSize.split(' ');const bw=parseFloat(bs[0]),bh=parseFloat(bs[1]);if(!(bw>0&&bh>0))continue;const n=Math.max(1,Math.round(bh/bw));const key=m[1];if(i._u281!==key){i._u281=key;i._d281=0;i._n281=0;i.style.translate='';i.style.scale='';i.style.transformOrigin='';i.style.clipPath='';if(!window.F285OFF&&!BB[key])i.style.opacity='0'}const q=bb(m[1],n);if(!q){if(BB[key]===null&&i._t285==null)i._t285=setTimeout(()=>{i.style.opacity=''},1500);continue}
+    if(i.style.opacity==='0'){i.style.opacity='';if(i._t285){clearTimeout(i._t285);i._t285=null}}
+    /*(285) 縮めた後の大きさで測っていたので、0.5倍↔元の大きさを行ったり来たりしていた → 縮める前の位置（絵の箱の親＋offsetTop＋下げた分）で測る。測るまでは絵を見せない*/const fr0=i.parentElement.getBoundingClientRect();const cur0=i._d281||0;const r=window.F285OFF?i.getBoundingClientRect():{top:fr0.top+i.offsetTop+12+cur0};const cr=c.getBoundingClientRect();const fh=bw;const by=parseFloat(i.style.getPropertyValue('--by164'))||0;
+    const cur=i._d281||0;const top=r.top+by+q.t*fh-cur,bot=r.top+by+q.b*fh-cur;const need=Math.ceil(sb+3-top);if(need<=0){if(cur||i.style.scale||i.style.clipPath){i._d281=0;i._n281=0;i.style.translate='';i.style.scale='';i.style.clipPath=''}continue}
+    const room=Math.max(0,Math.floor(cr.bottom+6-bot));if(need<=room+14){const d=Math.min(need,room);if(cur!==d||i._n281!==need){i._d281=d;i._n281=need;i.style.translate='0 '+(12+d)+'px';i.style.scale='';const cut=need-d;i.style.clipPath=cut>0?('inset('+Math.ceil(sb+2-(r.top-cur+d))+'px 0 0 0)'):''}}else{const g286=!window.F286OFF;const fy=by+(g286?.86:q.b)*fh;const feetY=r.top+fy;const tS=feetY-(fy-(by+q.t*fh))*.5;const cT=g286?Math.max(by,fy+(sb+3-feetY)*2):by;const ck=i.offsetHeight+'|'+Math.round(cT)+'|'+Math.round(fy);if(i.style.scale!=='0.5'||i._c286!==ck){i._c286=ck;i._d281=0;i._n281=need;i.style.translate='0 '+(g286||window.F285OFF?12:Math.round(12+Math.min(0,cr.bottom-14-bot)))+'px';i.style.clipPath=window.F285OFF?'':('inset('+Math.max(0,Math.floor(cT))+'px 0 '+Math.max(0,Math.floor(i.offsetHeight-by-fh))+'px 0)');i.style.transformOrigin='50% '+Math.round(fy)+'px';i.style.scale='0.5'}}}}}catch(x){}};const tick=()=>{body();setTimeout(tick,window.F285OFF?300:100)};setTimeout(tick,window.F285OFF?1200:200);
+ /*(286) 確認役（454）：進化した瞬間、絵を測るまで見えず★と影の輪だけ出ていた → 控えが変わったら描く前にすぐ測る（画像が読めた時も）*/if(!window.F286OFF){let qd=0,mo=null;const now=()=>{qd=0;try{window.__run164&&window.__run164()}catch(x){}body();if(mo)mo.takeRecords()};const h=document.getElementById('hand');if(h){mo=new MutationObserver(L=>{if(qd)return;for(const m of L){if(m.type==='attributes'&&m.target.classList&&m.target.classList.contains('i164'))continue;qd=1;queueMicrotask(now);break}});mo.observe(h,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class']})}window.__t286=now}})();
+// (282) 確認役E7（445）：塔を1行目に置くと絵の上が盤の上端で切れ、HPバー（.tw16hp）も塔の台から40px以上下に離れて、どの物のバーか分からなかった
+//  → 塔の絵（.tw16i::before）の実際の上端・下端を画像から測り、上が盤の上端より上に出る時は塔を下げる（台がマスの下端を越えない範囲）。入りきらない分だけ絵を台の下端を軸に縮める（1行目だけ）。HPバーは置物側(objects-polish hpStick)が台の下に付ける。F282OFF
+(function(){if(window.F282OFF)return;const BB={};
+ {const st=document.createElement('style');st.textContent='html body #pcs .pc .tw16b>.tw16i::before{scale:var(--k282,1);transform-origin:0 var(--o282,100%)}';document.head.appendChild(st)}
+ const bb=u=>{if(BB[u]!==undefined)return BB[u];BB[u]=null;const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.drawImage(im,0,0);const d=g.getImageData(0,0,c.width,c.height).data;const W=im.width,H=im.height;let y0=-1,y1=-1;
+   for(let y=0;y<H&&y0<0;y++)for(let x=0;x<W;x++)if(d[(y*W+x)*4+3]>40){y0=y;break}for(let y=H-1;y>=0&&y1<0;y--)for(let x=0;x<W;x++)if(d[(y*W+x)*4+3]>40){y1=y;break}BB[u]=y0<0?null:{t:y0/H,b:(y1+1)/H}}catch(e){BB[u]=null}};im.src=u;return null};
+ const tick=()=>{try{const f=document.getElementById('field');if(f){const fr=f.getBoundingClientRect();
+   for(const t of document.querySelectorAll('#pcs .pc .tw16b>.tw16i')){const tb=t.parentElement,pc=tb.closest('.pc');const hp=tb.querySelector(':scope>.tw16hp');const b4=getComputedStyle(t,'::before');const m=b4.backgroundImage.match(/url\("?([^")]+)"?\)/);if(!m)continue;const q=bb(m[1]);if(!q)continue;
+    if(!(t.offsetHeight>0))continue;const sh0=tb._s282||0,k0=t._k282||1;const tr=t.getBoundingClientRect();const s=tr.height/t.offsetHeight;const bH=parseFloat(b4.height);const boxTop=tr.top-sh0+parseFloat(b4.top)*s,boxH=bH*s;const aT=boxTop+q.t*boxH,aB=boxTop+q.b*boxH;
+    const pr=pc.getBoundingClientRect();const need=Math.ceil(fr.top+2-aT);const room=Math.floor(pr.bottom-4-aB+pr.height*.15);const sh=Math.max(0,Math.min(need,room));
+    const rem=need-sh;const k=rem>0?Math.max(.5,(aB-aT-rem)/(aB-aT)):1;
+    if(sh!==sh0){tb._s282=sh;if(sh)tb.style.setProperty('translate','0 '+sh+'px','important');else tb.style.removeProperty('translate')}
+    if(Math.abs(k-k0)>.005){t._k282=k;if(k<1){t.style.setProperty('--k282',k.toFixed(3));t.style.setProperty('--o282',(q.b*bH).toFixed(1)+'px')}else{t.style.removeProperty('--k282');t.style.removeProperty('--o282')}}
+   }}}catch(x){}setTimeout(tick,250)};setTimeout(tick,1000)})();
+// (286) 確認役（454）：①進化したカードが店の側から520px滑って来て、絵と★・影の位置が途中で飛んで見えた → 控えで★が上がったカード（s2）はその場で弾むだけにする
+//  ②PCの控えは★の絵が1つだけで★3でも★1に見えた（スマホは★★★）→ ★の絵を★の数だけ並べる。F286OFF
+(function(){if(window.F286OFF)return;const st=document.createElement('style');st.textContent=
+ '@keyframes ev286{0%{scale:1}35%{scale:1.12}100%{scale:1}}'+
+ 'html:root body #hand .hc.tbc.pop2.s2{animation:ev286 .4s ease-out!important}'+
+ 'html:root:not(.ph213) body #handp #hand>.card.hc.hc.s2>span.hcs.hcs,html:root:not(.ph213) body #hand .card.hc.hc.s2>span.hcs.hcs{background-size:18px 18px!important;background-repeat:repeat-x!important;background-position:3px 50%!important;width:42px!important;min-width:0!important;box-sizing:border-box!important}'+
+ 'html:root:not(.ph213) body #handp #hand>.card.hc.hc.s2.s3>span.hcs.hcs,html:root:not(.ph213) body #hand .card.hc.hc.s2.s3>span.hcs.hcs{width:60px!important}';
+ document.head.appendChild(st)})();
 
 </script><script>
 /* fix_ui.js — UI全体の見た目と手ごたえ（12-04）

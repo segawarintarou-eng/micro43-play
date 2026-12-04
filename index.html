@@ -14908,12 +14908,12 @@ window.HADE={fixIcons,faceCrop,atkHit,skill,ougi,wzSkill,pasShow,faceFit,boom,ce
   const tOf=w=>{const rw=2*w+gap,x1=W-pad-rw-pad;return Math.floor(Math.min(ah/nr,(x1-x0)/nc))};
   const tA=tOf(44);let sA=44;for(let q=56;q>=sA;q--)if(tOf(q)>=tA){sA=q;break}
   // B：下の行（高さ rh）＝お金 | 控え9枠 | 店 | 開戦
-  const rh=46,shW=72,goW=96,ahB=H-by-pad-rh-6,x1B=W-pad;
+  const rh=nc<=12?56:46,shW=nc<=12?62:72,goW=nc<=12?84:96,ahB=H-by-pad-rh-6,x1B=W-pad;
   const tB=Math.floor(Math.min(ahB/nr,(x1B-x0)/nc));
   const sB=Math.max(34,Math.min(rh,Math.floor((W-pad-goW-6-shW-6-x0-8*gap)/9)));
   const goHb=Math.min(56,Math.max(goW1,ah-(5*sh+4*gap)-gap));
   const L={W,H,by,pad,lw,gap,cntH,x0};
-  if(tB>tA){Object.assign(L,{mode:'B',t:tB,s:sB,sh:sB,x1:x1B,ah:ahB,rh,rowY:H-pad-rh,
+  if(tB>tA){Object.assign(L,{mode:'B',t:tB,s:sB,sh:nc<=12?rh:sB,x1:x1B,ah:ahB,rh,rowY:H-pad-rh,
     lcH:ahB,moX:pad,moY:H-pad-rh,moW:lw,moH:rh,
     hX:x0,hY:H-pad-rh,hW:9*sB+8*gap,hH:rh,hc:9,
     shX:W-pad-goW-6-shW,shY:H-pad-rh,shW,shH:rh,
@@ -15036,6 +15036,7 @@ html.ph213.m1 #rl24 .fb24{display:none!important}
 html.ph213.m1 #field .cell.cell{box-shadow:inset 0 0 0 1px rgba(16,32,22,.06)!important}
 html.ph213.m1 #field .cell.gap22{box-shadow:none!important}
 html.ph213.m1 body #handp#handp#handp #hand>.card{overflow:clip!important}
+html.ph213.m1 body #handp#handp#handp #hand>.card.hc>span.hcs{top:0!important;left:0!important;right:0!important;width:auto!important;min-width:0!important;height:10px!important;line-height:10px!important;font-size:9px!important;letter-spacing:-1px!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;text-align:center!important;z-index:3}
 html.ph213.m1 #trr .w,html.ph213.m1 #txp .w{white-space:nowrap!important;letter-spacing:-.5px}
 html.ph213.m1 #trr,html.ph213.m1 #txp{min-width:0!important;padding-left:2px!important;padding-right:2px!important}
 html.ph213.m1.mA:not(.b213):not(.goW) #gob#gob{font-size:15px!important;letter-spacing:-1px;white-space:nowrap!important}
@@ -15139,8 +15140,8 @@ html.ph213.m1 body>.pop.pop>.x26{position:absolute!important;right:4px!important
      // 今の倍率での絵の見える範囲（画面座標）。拡大縮小(scale)の前の位置で測る
      const sc0=parseFloat(i.style.scale)||1;const oy=ir.bottom-(ir.bottom-ir.top)/sc0,ox=ir.left+((ir.right-ir.left)-(ir.right-ir.left)/sc0)/2;
      const top=ir.bottom-0.86*bs[0]+b.y0*cpa,left=ox+bp[0]+b.x0*cpa,right=ox+bp[0]+b.x1*cpa,foot=oy+(ir.bottom-ir.top)/sc0,cx=ox+(ir.right-ir.left)/sc0/2;
-     const k=Math.max(1,Math.round(cpa*d));let j=k;
-     while(j>1){const r=j/k;if(cr.top-(foot-(foot-top)*r)<=Math.min(12,Math.max(8,.19*(foot-top)*r))&&cx-(cx-left)*r>=cr.left-16&&cx+(right-cx)*r<=cr.right+16)break;/* 少しのはみ出しは枠で切る */j--}
+     const k=Math.max(1,Math.round(cpa*d));let j=k;const hs=c.querySelector(':scope>.hcs');const ST=hs&&hs.getBoundingClientRect().height>0?Math.ceil(hs.getBoundingClientRect().bottom-cr.top):0;
+     while(j>1){const r=j/k;if(foot-(foot-top)*r>=cr.top+ST-0.5&&cx-(cx-left)*r>=cr.left+0.5&&cx+(right-cx)*r<=cr.right-0.5)break;/* 絵は★の帯の下・枠の中に全部 */j--}
      const want=j===k?'':String(j/k);if(i.style.scale!==want){i.style.transformOrigin='50% 100%';i.style.scale=want}}}}catch(x){}requestAnimationFrame(fit)};requestAnimationFrame(fit)}
 }catch(e){console.error('M1',e)}})();
 

@@ -37,6 +37,9 @@ const _dh=tDmgHTML;tDmgHTML=function(R,live){const m=window.DM78||'d';let h;
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#tdmg .m78 button');if(!b)return;e.stopPropagation();e.preventDefault();window.DM78=b.dataset.m78;lock78();try{tDmgSig='';tDmgRender(typeof phase!=='undefined'&&phase==='battle'&&B&&!B.done)}catch(x){}},true);
 const st=document.createElement('style');st.textContent=`
 @media (orientation:landscape) and (max-height:520px){body.tdmgopen #mures22{visibility:hidden!important}}
+@media (orientation:landscape) and (max-height:520px){html body #tdmg .tr.mvp .nm>i{display:none!important}html body #tdmg .tr.mvp .nm{color:#ffd166!important}html body #tdmg .tr.mvp .fc{box-shadow:0 0 0 2px #ffd166;border-radius:6px}
+html body #tdmg .tr .k{margin-left:2px}html body #tdmg .tr{grid-template-columns:22px minmax(0,1fr) 14px 36px 32px!important;gap:4px!important}html body #tdmg .tr .k{white-space:nowrap!important;overflow:hidden}html body #tdmg .tr{min-height:0!important;padding-top:0!important;padding-bottom:0!important;height:25px!important;line-height:25px!important}html body #tdmg .tr .fc{width:22px!important;height:22px!important}html body #tdmg .tr .fc .fi{width:22px!important;height:22px!important;background-size:contain!important}
+html body #tdmg .m78{margin-bottom:2px}html body #tdmg .m78 button{font-size:13px!important;padding:1px 2px!important}}
 html body #tdmg .m78{display:flex;gap:4px;margin:0 0 4px}
 html body #tdmg .m78 button{flex:1;min-width:0;padding:3px 2px;border-radius:6px;border:1px solid #3a4a6a;background:#1b2436;color:#cfd8ea;font:800 15px/1.2 'M PLUS 1p',system-ui,sans-serif;cursor:pointer;white-space:nowrap}
 html body #tdmg .m78 button.on{background:#ffd166;color:#2b1a00;border-color:#ffd166}

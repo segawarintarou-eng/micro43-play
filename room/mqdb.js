@@ -1,4 +1,6 @@
 /* 部屋（番号で入る）を claude.ai の外でも使う：公開の MQTT（保持メッセージ）を「共有のデータ」の代わりにする */
+/* 同じサイトの「コード版」(pvp/) と続きの記録が混ざらないよう、この版の記録は名前を分ける */
+(function(){try{var P='room1:',S=Storage.prototype,g=S.getItem,st=S.setItem,r=S.removeItem;S.getItem=function(k){return g.call(this,this===window.localStorage?P+k:k)};S.setItem=function(k,v){return st.call(this,this===window.localStorage?P+k:k,v)};S.removeItem=function(k){return r.call(this,this===window.localStorage?P+k:k)}}catch(e){}})();
 (function(){
 if(window.claude&&window.claude.use)return;
 var URLS=window.MQURL?[window.MQURL]:['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];

@@ -26,12 +26,13 @@ const st=document.createElement('style');st.textContent=`
 html body #ord11{cursor:pointer}
 #gd80el b{white-space:nowrap}#gd80el .nw{white-space:nowrap}
 #gd80cn{margin:6px 0;padding:4px 8px;border-radius:8px;background:#22304c;font-weight:800}
-#tri72{position:relative;margin:4px 0;padding:4px 26px 4px 8px;border-radius:8px;background:#141b2bee;border:1px solid #33415c;color:#e6ecf7;font:800 15px/1.3 'M PLUS 1p',system-ui,sans-serif;cursor:pointer;box-sizing:border-box}
+#tri72{position:relative;margin:4px 0;padding:4px 26px 4px 8px;border-radius:8px;background:#141b2bee;border:1px solid #33415c;color:#e6ecf7;font:800 16px/1.3 'M PLUS 1p',system-ui,sans-serif;cursor:pointer;box-sizing:border-box}
 #tri72.fx72{position:fixed;z-index:40;margin:0}
-#tri72 .h{color:#ffd166;font-size:13px;display:block}
+#tri72 .h{color:#ffd166;font-size:14px;display:block}
+#tri72 b{font-weight:800;white-space:nowrap}
 #tri72 i{font-style:normal;color:#ffd166}
 #tri72 .x{position:absolute;right:2px;top:2px;width:22px;height:22px;border:0;border-radius:6px;background:#1d2a44;color:#fff;font-size:13px;line-height:22px;padding:0;cursor:pointer}
-@media (orientation:landscape) and (max-height:520px){#tri72{font-size:11px;padding:2px 20px 2px 4px;margin:2px 0}#tri72 .h{font-size:10px}#tri72 .x{width:18px;height:18px;line-height:18px;font-size:11px}}
+@media (orientation:landscape) and (max-height:520px){#tri72{font-size:13px;line-height:18px;padding:1px 24px 1px 6px;margin:0;white-space:nowrap}#tri72 .h{display:inline;font-size:13px;margin-right:4px}#tri72 .x{width:18px;height:18px;line-height:18px;font-size:11px}}
 @media (orientation:landscape) and (max-height:520px){#gd80>.w{font-size:14px;padding:10px 12px;max-height:96vh}#gd80 h4{font-size:17px;margin-bottom:4px}#gd80 nav button{font-size:14px;padding:4px}#gd80 .tri{font-size:15px}#gd80 .dim{font-size:13px}}
 `;document.head.appendChild(st);
 const sy=n=>{try{const S=SYN[n];const nm=typeof synNm7==='function'?synNm7(n):n;return S?`<b style="color:${S.c}">${S.ic||''}${nm}</b>`:n}catch(e){return n}};
@@ -76,8 +77,10 @@ setInterval(()=>{try{if(d.classList.contains('on')){const e=document.getElementB
 // (72) 準備中は左の欄に小さな3すくみの図。✕で閉じると次からも閉じたまま（メニューの「早見表」でいつでも見られる）
 const K72='tri72off';const off72=()=>{try{return localStorage.getItem(K72)==='1'}catch(e){return false}};
 setInterval(()=>{try{let t=document.getElementById('tri72');const show=!off72()&&typeof phase!=='undefined'&&phase==='plan'&&typeof G!=='undefined'&&G&&G.tft;const o=document.getElementById('ord11');
-  if(!t&&show&&o&&o.parentNode){t=document.createElement('div');t.id='tri72';t.title='押すと早見表';t.innerHTML='<span class="h">3すくみ（矢印の先に強い）</span>🛡前衛<i>→</i>🗡アサシン<i>→</i>🦘🏹後ろ<i>→</i>🛡<button class="x" title="閉じる（次も閉じたまま）">✕</button>';
+  if(!t&&show&&o&&o.parentNode){t=document.createElement('div');t.id='tri72';t.title='押すと早見表';t.innerHTML='<span class="h">3すくみ（矢印の先に強い）</span><wbr><b>🛡前衛</b><i>→</i><b>🗡アサシン</b><i>→</i><b>🦘🏹後ろ</b><i>→</i><b>🛡</b><button class="x" title="閉じる（次も閉じたまま）">✕</button>';
     t.addEventListener('click',e=>{e.stopPropagation();if(e.target.closest('.x')){try{localStorage.setItem(K72,'1')}catch(x){}t.remove();return}gd80open('a')});}
+  const mob=innerHeight<=520&&innerWidth>innerHeight;
+  if(t&&mob){/* スマホ横：右の欄に入れると下の札を押し下げるので、盤のすぐ下の空きに1行で出す */if(t.parentNode!==document.body)document.body.appendChild(t);const f=document.getElementById('field');t.style.display=show&&f?'':'none';if(show&&f){const r=f.getBoundingClientRect();t.classList.add('fx72');t.style.width='';t.style.left=Math.round(r.left)+'px';t.style.top=Math.round(r.bottom+3)+'px'}return}
   if(t){if(show&&o&&o.parentNode&&t.previousSibling!==o)o.after(t);t.style.display=show&&o&&o.style.display!=='none'?'':'none';
   /* 左の欄が切れていて図が見えない時（1366 など）は、欄のすぐ下に出す */
   if(t.style.display!=='none'){const fx=t.classList.contains('fx72');if(fx){t.classList.remove('fx72');t.style.left=t.style.top=t.style.width=''}let pa=t.parentElement;while(pa&&getComputedStyle(pa).overflow==='visible')pa=pa.parentElement;

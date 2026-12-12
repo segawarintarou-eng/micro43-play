@@ -24,6 +24,14 @@ const st=document.createElement('style');st.textContent=`
 #gd80 .cb{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:6px 0}
 #gd80 .cb b{white-space:nowrap}
 html body #ord11{cursor:pointer}
+#gd80el b{white-space:nowrap}#gd80el .nw{white-space:nowrap}
+#gd80cn{margin:6px 0;padding:4px 8px;border-radius:8px;background:#22304c;font-weight:800}
+#tri72{position:relative;margin:4px 0;padding:4px 26px 4px 8px;border-radius:8px;background:#141b2bee;border:1px solid #33415c;color:#e6ecf7;font:800 15px/1.3 'M PLUS 1p',system-ui,sans-serif;cursor:pointer;box-sizing:border-box}
+#tri72.fx72{position:fixed;z-index:40;margin:0}
+#tri72 .h{color:#ffd166;font-size:13px;display:block}
+#tri72 i{font-style:normal;color:#ffd166}
+#tri72 .x{position:absolute;right:2px;top:2px;width:22px;height:22px;border:0;border-radius:6px;background:#1d2a44;color:#fff;font-size:13px;line-height:22px;padding:0;cursor:pointer}
+@media (orientation:landscape) and (max-height:520px){#tri72{font-size:11px;padding:2px 20px 2px 4px;margin:2px 0}#tri72 .h{font-size:10px}#tri72 .x{width:18px;height:18px;line-height:18px;font-size:11px}}
 @media (orientation:landscape) and (max-height:520px){#gd80>.w{font-size:14px;padding:10px 12px;max-height:96vh}#gd80 h4{font-size:17px;margin-bottom:4px}#gd80 nav button{font-size:14px;padding:4px}#gd80 .tri{font-size:15px}#gd80 .dim{font-size:13px}}
 `;document.head.appendChild(st);
 const sy=n=>{try{const S=SYN[n];const nm=typeof synNm7==='function'?synNm7(n):n;return S?`<b style="color:${S.c}">${S.ic||''}${nm}</b>`:n}catch(e){return n}};
@@ -41,9 +49,9 @@ d.innerHTML=`<div class="w"><button class="x" title="閉じる">✕</button><h4>
 </section>
 <section data-t="b">
  <p class="dim">同じタイプのシナジーを数でそろえるほど強い（目安）。</p>
- <div class="r"><b>序盤</b><span>3〜4体。安い子で同じタイプを2体。例：バブーム＋ヒエノコ（${sy('水')}2・${sy('刺客')}2）</span></div>
+ <div class="r"><b>序盤</b><span>3〜4体。安い子で同じタイプを2体。${sy('戦士')}2・${sy('覇王')}2・${sy('水')}2（例：バブーム＋ヒエノコ）</span></div>
  <div class="r"><b>中盤</b><span>5〜6体。同じタイプを4体：${sy('猛獣')}・${sy('火')}・${sy('水')}</span></div>
- <div class="r"><b>終盤</b><span>7体〜。同じタイプを6体：${sy('猛獣')}・${sy('覇王')}・${sy('水')}・${sy('火')}</span></div>
+ <div class="r"><b>終盤</b><span>7体〜。同じタイプを6体：${sy('猛獣')}・${sy('覇王')}・${sy('雷')}</span></div>
  <p class="ng">${sy('タンク')}や${sy('支援')}だけで固めると負ける（役のシナジーは添えるだけ）。</p>
  <p class="dim">シナジーに乗せると、その仲間の一覧が出る。</p>
 </section>
@@ -53,14 +61,27 @@ d.innerHTML=`<div class="w"><button class="x" title="閉じる">✕</button><h4>
  <div class="r"><b>何回まで</b><span>1戦で<b>2回</b>まで（同じ合体技は1回）</span></div>
  <div class="r"><b>どこに</b><span>2つ目の子がいる側（盤の上半分か下半分）に効く</span></div>
  <div class="cb"><b>🔥火の海</b><span>敵を燃やす</span><b>⛰️溶岩の壁</b><span>味方に盾</span><b>⚡大地の雷</b><span>敵を止める</span><b>💧雷雨</b><span>味方を回復</span><b>🌿恵みの雨</b><span>味方の攻撃アップ</span><b>☀️🌙日食</b><span>敵にダメージ</span></div>
+ <p id="gd80cn"></p>
  <p class="dim">左の「合体」の欄に、今の盤で出せる組が出る。</p>
 </section></div>`;
 document.body.appendChild(d);
 const tab=t=>{for(const e of d.querySelectorAll('nav button,section'))e.classList.toggle('on',e.dataset.t===t)};
 d.querySelectorAll('nav button').forEach(b=>b.onclick=ev=>{ev.stopPropagation();tab(b.dataset.t)});
 const close=()=>d.classList.remove('on');
-window.gd80open=t=>{try{const el=document.getElementById('gd80el');if(el&&!el.dataset.ok){let h='';try{const R=EL24.ring;h=R.map(x=>sy(x)).join(' <i style="font-style:normal;color:#ffd166">›</i> ')+' <i style="font-style:normal;color:#ffd166">›</i> '+sy(R[0])+'　'+sy('光')+' ⇄ '+sy('闇')}catch(e){}el.innerHTML=h?h+'<br><span class="dim">矢印の先に強い</span>':'';el.dataset.ok=1}}catch(e){}tab(t||'a');d.classList.add('on')};
+window.gd80open=t=>{try{const el=document.getElementById('gd80el');if(el&&!el.dataset.ok){let h='';try{const R=EL24.ring;h=R.map(x=>sy(x)).join(' <i style="font-style:normal;color:#ffd166">›</i> ')+' <i style="font-style:normal;color:#ffd166">›</i> '+sy(R[0])+'　<span class="nw">'+sy('光')+' ⇄ '+sy('闇')+'</span>'}catch(e){}el.innerHTML=h?h+'<br><span class="dim">矢印の先に強い</span>':'';el.dataset.ok=1}}catch(e){}tab(t||'a');d.classList.add('on')};
 d.querySelector('.x').onclick=close;d.addEventListener('click',e=>{if(e.target===d)close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&d.classList.contains('on')){close();e.stopPropagation()}},true);
+// (81) 今の溜まり：この戦闘で出た回数（各側2回まで）と、2秒の待ち
+const now81=()=>{try{const bat=typeof phase!=='undefined'&&phase==='battle'&&typeof B!=='undefined'&&B&&B.G&&!B.done;if(!bat)return '次の戦闘：あなた 0/2回（戦闘が始まると数える）';const c=B.cbc24||[0,0];let t=`この戦闘：あなた ${c[0]}/2回・相手 ${c[1]}/2回`;const p=B.lc24&&B.lc24[0];if(p&&c[0]<2){const r=2-(B.t-p.t);if(r>0){let e='';try{e=sy(p.el)}catch(x){e=p.el}t+=`<br>いま：${e}の技のあと ${r.toFixed(1)}秒以内に次の属性の技で合体`}}return t}catch(e){return ''}};
+setInterval(()=>{try{if(d.classList.contains('on')){const e=document.getElementById('gd80cn');if(e){const h=now81();if(e.innerHTML!==h)e.innerHTML=h}}const o=document.getElementById('ord11');if(o){const t='合体技：味方2体が2秒以内に続けて技を撃つと出る\n1戦2回まで（同じ合体技は1回）\n'+now81().replace(/<br>/g,'\n').replace(/<[^>]+>/g,'')+'\n押すと説明';if(o.title!==t)o.title=t}}catch(e){}},300);
+// (72) 準備中は左の欄に小さな3すくみの図。✕で閉じると次からも閉じたまま（メニューの「早見表」でいつでも見られる）
+const K72='tri72off';const off72=()=>{try{return localStorage.getItem(K72)==='1'}catch(e){return false}};
+setInterval(()=>{try{let t=document.getElementById('tri72');const show=!off72()&&typeof phase!=='undefined'&&phase==='plan'&&typeof G!=='undefined'&&G&&G.tft;const o=document.getElementById('ord11');
+  if(!t&&show&&o&&o.parentNode){t=document.createElement('div');t.id='tri72';t.title='押すと早見表';t.innerHTML='<span class="h">3すくみ（矢印の先に強い）</span>🛡前衛<i>→</i>🗡アサシン<i>→</i>🦘🏹後ろ<i>→</i>🛡<button class="x" title="閉じる（次も閉じたまま）">✕</button>';
+    t.addEventListener('click',e=>{e.stopPropagation();if(e.target.closest('.x')){try{localStorage.setItem(K72,'1')}catch(x){}t.remove();return}gd80open('a')});}
+  if(t){if(show&&o&&o.parentNode&&t.previousSibling!==o)o.after(t);t.style.display=show&&o&&o.style.display!=='none'?'':'none';
+  /* 左の欄が切れていて図が見えない時（1366 など）は、欄のすぐ下に出す */
+  if(t.style.display!=='none'){const fx=t.classList.contains('fx72');if(fx){t.classList.remove('fx72');t.style.left=t.style.top=t.style.width=''}let pa=t.parentElement;while(pa&&getComputedStyle(pa).overflow==='visible')pa=pa.parentElement;
+   if(pa){const r=t.getBoundingClientRect(),pr=pa.getBoundingClientRect();if(r.bottom>pr.bottom+1){t.classList.add('fx72');t.style.left=Math.round(pr.left)+'px';t.style.top=Math.round(pr.bottom+4)+'px';t.style.width=Math.round(pr.width)+'px'}}}}}catch(e){}},400);
 // メニューに「早見表」
 setInterval(()=>{try{const m=document.getElementById('mp213');if(m&&!m.querySelector('.gd80b')){const b=document.createElement('button');b.className='b213 gd80b';b.textContent='早見表';b.onclick=ev=>{ev.stopPropagation();try{m.classList.remove('on')}catch(e){}gd80open('a')};m.insertBefore(b,m.firstChild)}}catch(e){}},500);
 // 左の「合体」の欄を押すと合体技の説明

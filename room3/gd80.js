@@ -27,7 +27,7 @@ html body #ord11{cursor:pointer}
 #gd80el b{white-space:nowrap}#gd80el .nw{white-space:nowrap}
 #gd80cn{margin:6px 0;padding:4px 8px;border-radius:8px;background:#22304c;font-weight:800}
 #tri72{position:relative;margin:4px 0;padding:4px 6px 4px 8px;border-radius:8px;background:#141b2bee;border:1px solid #33415c;color:#e6ecf7;font:800 16px/1.3 'M PLUS 1p',system-ui,sans-serif;cursor:pointer;box-sizing:border-box}
-#tri72.fx72{position:fixed;z-index:40;margin:0}
+#tri72.fx72{position:fixed;z-index:40;margin:0;padding-top:2px;padding-bottom:2px}#tri72.fx72 .h{min-height:0;line-height:20px}#tri72.fx72 .t{line-height:20px}#tri72.fx72 .x{width:22px;height:22px;line-height:20px;font-size:14px;top:2px}
 #tri72 .h{color:#ffd166;font-size:14px;display:block;min-height:26px;line-height:26px;padding-right:30px;white-space:nowrap}
 #tri72 .t{white-space:nowrap;display:block}
 #tri72 i{font-style:normal;color:#ffd166}
@@ -84,7 +84,7 @@ setInterval(()=>{try{let t=document.getElementById('tri72');const show=!off72()&
   if(t){if(show&&o&&o.parentNode&&t.previousSibling!==o)o.after(t);t.style.display=show&&o&&o.style.display!=='none'?'':'none';
   /* 左の欄が切れていて図が見えない時（1366 など）は、欄のすぐ下に出す */
   if(t.style.display!=='none'){const fx=t.classList.contains('fx72');if(fx){t.classList.remove('fx72');t.style.left=t.style.top=t.style.width=''}let pa=t.parentElement;while(pa&&getComputedStyle(pa).overflow==='visible')pa=pa.parentElement;
-   if(pa){const r=t.getBoundingClientRect(),pr=pa.getBoundingClientRect();if(r.bottom>pr.bottom+1){t.classList.add('fx72');t.style.left=Math.round(pr.left)+'px';t.style.top=Math.round(pr.bottom+4)+'px';t.style.width=Math.round(pr.width)+'px'}}}}}catch(e){}},400);
+   if(pa){const r=t.getBoundingClientRect(),pr=pa.getBoundingClientRect();if(r.bottom>pr.bottom+1){t.classList.add('fx72');t.style.left=Math.round(pr.left)+'px';t.style.width=Math.round(pr.width)+'px';let top=Math.round(pr.bottom+4);t.style.top=top+'px';const h=t.getBoundingClientRect().height;const sp=document.getElementById('tshopp');const st=sp&&sp.getClientRects().length?sp.getBoundingClientRect().top:innerHeight;if(top+h>st-5)top=Math.round(st-5-h);t.style.top=top+'px'}}}}}catch(e){}},400);
 // メニューに「早見表」
 setInterval(()=>{try{const m=document.getElementById('mp213');if(m&&!m.querySelector('.gd80b')){const b=document.createElement('button');b.className='b213 gd80b';b.textContent='早見表';b.onclick=ev=>{ev.stopPropagation();try{m.classList.remove('on')}catch(e){}gd80open('a')};m.insertBefore(b,m.firstChild)}}catch(e){}},500);
 // 左の「合体」の欄を押すと合体技の説明

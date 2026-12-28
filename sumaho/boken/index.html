@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive">
+<title>こもれび草原の冒険</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="仲間とこもれび草原を歩く冒険。">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<style>
+html,body{margin:0;height:100%;background:#23361f;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;color:#fbf3dc;font:700 17px/1.6 "BIZ UDPGothic","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif}
+canvas{display:block;position:fixed;left:0;top:0;transform-origin:0 0;image-rendering:pixelated;outline:none}
+#go,#turn{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;text-align:center;background:#23361f;padding:16px;z-index:2}
+#turn{display:none;z-index:3}
+h1{font-size:32px;line-height:1.2;margin:0}
+p{margin:0}
+#bar{width:min(420px,80vw);height:16px;background:#16240f;border:3px solid #6b4a26}
+#bar i{display:block;height:100%;width:0;background:#8fc451}
+button{font:inherit;font-size:20px;color:#3a2412;background:#f0cf83;border:3px solid #6b4a26;padding:10px 44px;min-height:54px;min-width:240px;cursor:pointer}
+button:disabled{background:#8c9a74;color:#23361f;cursor:default}
+button:focus-visible{outline:3px solid #fff}
+@media(max-height:420px){#go{gap:10px}h1{font-size:26px}}
+#go,#turn{padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+#frame{position:fixed;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+@supports(height:100dvh){#frame{bottom:auto;height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))}}
+canvas{position:absolute;width:100%!important;height:100%!important}
+html,body{overscroll-behavior:none}
+@media(orientation:portrait){#turn{display:grid}}
+</style></head><body>
+<div id="frame"><canvas id="canvas" tabindex="0"></canvas></div>
+<div id="go"><h1>こもれび草原の冒険</h1><p>仲間を選んで、草原の奥へ。</p><div id="bar"><i></i></div><button id="b" disabled>読みこみ中</button><p id="memo"></p></div>
+<div id="turn"><svg aria-hidden="true" width="86" height="70" viewBox="0 0 86 70" fill="none" stroke="currentColor" stroke-width="3"><rect x="8" y="8" width="24" height="46" rx="4"/><rect x="36" y="38" width="44" height="24" rx="4"/><path d="M39 12q20 0 23 19l-8-6m8 6 5-9"/></svg><p>横向きにしてください</p></div>
+<a onclick="window.bokenBack(event)" href="../" aria-label="遊びの入口へ戻る" style="position:fixed;left:max(8px,env(safe-area-inset-left));top:max(6px,env(safe-area-inset-top));z-index:4;min-width:56px;min-height:44px;display:grid;place-items:center;background:#61442d;color:#fff6dc;border:2px solid #ccab76;text-decoration:none">入口へ</a>
+<script src="index.js"></script>
+<script>{
+const $=i=>document.getElementById(i),b=$('b'),go=$('go'),cv=$('canvas'),fill=document.querySelector('#bar i');
+const coarse=matchMedia('(pointer:coarse)'),portrait=matchMedia('(orientation:portrait)'),frame=$('frame');
+const fit=()=>{
+  const scale=1;
+  cv.width=Math.max(1,Math.round(frame.clientWidth*scale));
+  cv.height=Math.max(1,Math.round(frame.clientHeight*scale));
+};
+fit();new ResizeObserver(fit).observe(frame);
+let listener;
+const state=()=>listener?.(lost || document.hidden || portrait.matches);
+window.bokenListen=fn=>{listener=fn;state()};
+portrait.addEventListener('change',state);coarse.addEventListener('change',state);
+document.addEventListener('visibilitychange',state);addEventListener('pageshow',state);
+for(const name of ['contextmenu','gesturestart','gesturechange','gestureend','dblclick','selectstart'])
+  document.addEventListener(name,e=>e.preventDefault(),{passive:false});
+cv.addEventListener('wheel',e=>e.preventDefault(),{passive:false});
+let context;
+const resume=()=>{if(context && ['suspended','interrupted'].includes(context.state)) return context.resume().catch(()=>{})};
+addEventListener('pointerdown',resume,true);
+addEventListener('touchend',resume,true);
+let audioVisit=0;
+const wakeAudio=async()=>{
+  const visit=++audioVisit,ctx=context;
+  if(!ctx || document.hidden)return;
+  await resume();
+  if(visit!==audioVisit || ctx.state!=='running')return;
+  const before=ctx.currentTime;
+  setTimeout(async()=>{
+    if(visit!==audioVisit || document.hidden || ctx.state!=='running' || ctx.currentTime!==before)return;
+    try{
+      await ctx.suspend();
+      if(!document.hidden)await resume();
+    }catch{}
+  },250);
+};
+addEventListener('pageshow',wakeAudio);
+const pauseAudio=()=>{
+  const visit=++audioVisit;
+  if(context?.state==='running')context.suspend().then(()=>{
+    if(visit!==audioVisit && !document.hidden)resume();
+  }).catch(()=>{});
+};
+addEventListener('pagehide',pauseAudio);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseAudio();else wakeAudio()});
+let lost=false;
+cv.addEventListener('webglcontextlost',e=>{
+  e.preventDefault();lost=true;listener?.(true);go.style.display='grid';
+  b.disabled=false;b.textContent='もう一度ひらく';b.onclick=()=>location.reload();
+});
+const fail=e=>{if(lost)return;go.style.display='grid';b.textContent='開けませんでした';$('memo').textContent=String(e&&e.message||e)};
+window.bokenFileOK=true;
+let db, generation=0, pending=Promise.resolve();
+window.bokenData='';
+function loadSave(){
+  return new Promise((resolve,reject)=>{
+    const req=indexedDB.open('tm_boken',1);
+    req.onupgradeneeded=()=>req.result.createObjectStore('saves');
+    req.onerror=()=>reject(req.error);
+    req.onsuccess=()=>{
+      db=req.result;
+      const tx=db.transaction('saves'),get=tx.objectStore('saves').get('web_boken.json');
+      tx.oncomplete=()=>{window.bokenData=get.result||'';resolve()};
+      tx.onabort=()=>reject(tx.error);
+    };
+  });
+}
+window.bokenWrite=(raw,ack)=>{
+  const seq=++generation;
+  pending=pending.catch(()=>{}).then(()=>new Promise((resolve,reject)=>{
+    const tx=db.transaction('saves','readwrite');
+    tx.objectStore('saves').put(raw,'web_boken.json');
+    tx.oncomplete=()=>{window.bokenData=raw;resolve()};
+    tx.onabort=()=>reject(tx.error);
+  }));
+  pending.then(()=>{if(seq===generation)ack(true)},()=>{if(seq===generation)ack(false)});
+};
+window.bokenBack=async event=>{
+  event.preventDefault();
+  listener?.(true);
+  try{if(!window.bokenFileOK)throw Error('保存失敗');await pending;location.assign('../')}
+  catch{listener?.(false)}
+};
+addEventListener('pagehide',()=>listener?.(true));
+const PARTS=[["g0.wasm", 0]],SIZE=17531288,CODE=32012415;
+let got=0,code=0;const show=()=>{const v=Math.min(99,Math.floor(100*(got+code)/(SIZE+CODE)));fill.style.width=v+'%';b.textContent='読みこみ中 '+v+'%'};
+if(typeof Engine==='undefined'){fail('Web用の実行ファイルがありません');throw Error('Missing Web runtime')}
+const eng=new Engine({executable:'index',mainPack:'game.pck',canvas:cv,canvasResizePolicy:0,focusCanvas:true,args:[],fileSizes:{'index.wasm':CODE,'game.pck':SIZE},onProgress:c=>{code=Math.min(c,CODE);if(b.disabled)show()}});
+async function loadPack(){
+  const all=new Uint8Array(SIZE),abort=new AbortController();
+  try{
+    for(const [file,offset] of PARTS){
+      const response=await fetch(file,{signal:abort.signal});
+      if(!response.ok)throw Error(file+' '+response.status);
+      const reader=response.body.getReader();
+      let skip=18,at=offset;
+      for(;;){
+        const {done,value}=await reader.read();
+        if(done)break;
+        const header=Math.min(skip,value.length),data=value.subarray(header);
+        skip-=header;
+        all.set(data,at);at+=data.length;got+=data.length;show();
+      }
+    }
+    await eng.preloadFile(all.buffer,'game.pck');
+  }catch(error){abort.abort();throw error}
+}
+Promise.all([loadSave(),eng.init('index')]).then(loadPack).then(()=>{if(lost)return;fill.style.width='100%';b.disabled=false;b.textContent='はじめる';b.focus()}).catch(fail);
+b.onclick=()=>{
+  const Native=window.AudioContext || window.webkitAudioContext;
+  if(Native){
+    context=new Native();resume();
+    const Context=new Proxy(Native,{construct(target,args){
+      window.AudioContext=Native;return context;
+    }});
+    window.AudioContext=Context;
+  }
+  b.disabled=true;b.textContent='はじまります';eng.start({canvas:cv,canvasResizePolicy:0,args:['--main-pack','game.pck',...(location.hash==='#mute'?['--','--mute']:[])],onExit:()=>{fail('ページを開き直すと、また遊べます')}}).then(()=>{if(!lost){go.style.display='none';cv.focus()}}).catch(fail)};
+}</script></body></html>

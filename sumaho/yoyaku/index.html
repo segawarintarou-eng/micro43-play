@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta name="robots" content="noindex,nofollow,noarchive"><meta charset="utf-8">
+<title>オートバトル 予約の試し1</title>
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<style>
+html,body{margin:0;height:100%;background:#23361f;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;color:#fbf3dc;font:700 17px/1.6 "BIZ UDPGothic","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif}
+canvas{display:block;position:fixed;left:0;top:0;transform-origin:0 0;image-rendering:pixelated;outline:none}
+#go,#turn{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;text-align:center;background:#23361f;padding:16px;z-index:2}
+#safe{position:fixed;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);pointer-events:none;visibility:hidden}
+html,body,canvas{overscroll-behavior:none;touch-action:none;-webkit-tap-highlight-color:transparent}
+#go,#turn{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#turn{display:none;z-index:3}
+#update:not([hidden]){position:fixed;inset:0;z-index:2;display:grid;place-content:center;gap:16px;text-align:center;background:#23361f}
+h1{font-size:32px;line-height:1.2;margin:0}
+p{margin:0}
+#bar{width:min(420px,80vw);height:16px;background:#16240f;border:3px solid #6b4a26}
+#bar i{display:block;height:100%;width:0;background:#8fc451}
+button{font:inherit;font-size:20px;color:#3a2412;background:#f0cf83;border:3px solid #6b4a26;padding:10px 44px;min-height:54px;min-width:240px;cursor:pointer}
+button:disabled{background:#8c9a74;color:#23361f;cursor:default}
+button:focus-visible{outline:3px solid #fff}
+@media(max-height:420px){#go{gap:10px}h1{font-size:26px}}
+@media(orientation:portrait) and (pointer:coarse){#turn{display:grid}}
+#friend{display:none!important}</style></head><body>
+<canvas id="canvas" tabindex="0"></canvas>
+<div id="go"><h1>オートバトル 予約の試し1</h1><p>下の店でモンスターを買い、左の陣に並べて「開戦」。止まるたびに使う技を3つまで選んで「決定」</p><div id="bar"><i></i></div><button id="b" disabled>読みこみ中</button><button id="friend" disabled>友だちと</button><p id="memo"></p></div>
+<div id="update" hidden><p>版が違います。更新して同じ部屋へ戻るか、試合を終えてください。</p><button id="renew">更新して戻る</button><button id="end-match">終える</button></div>
+<div id="safe"></div>
+<div id="turn"><svg aria-hidden="true" width="72" height="64" viewBox="0 0 72 64" fill="none" stroke="currentColor" stroke-width="3"><rect x="8" y="5" width="23" height="44" rx="4"/><path d="M39 13q17 1 17 17m-7-6 7 7 7-7"/><rect x="31" y="38" width="35" height="20" rx="3"/></svg><p>横向きにしてください</p></div>
+<script>/* 記録の置き場を公開版と分ける */{const o=IDBFactory.prototype.open;IDBFactory.prototype.open=function(n,...v){return o.call(this,"yoyaku"+n,...v)}}</script>
+<script src="index.js?v=5d5b158b6270"></script>
+<script>{
+const $=i=>document.getElementById(i),b=$('b'),go=$('go'),cv=$('canvas'),fill=document.querySelector('#bar i');
+const HAN='5d5b158b6270';
+const version=value=>value.startsWith('__')?'dev':value;
+const query=new URLSearchParams(location.search);
+const packVersion=version(HAN);
+window.gameBuild=packVersion;
+const storageKey='friend-update:'+location.pathname.replace(/[^/]*$/,'');
+const stored=JSON.parse(sessionStorage.getItem(storageKey)||'null');
+if(stored && !stored.consumed && query.get('v')===stored.target && query.get('room')===stored.room && query.get('role')===stored.role){
+  let seat=stored;
+  Object.defineProperty(window,'gameSeat',{get:()=>seat,set:value=>{
+    seat=value;
+    if(value==null)sessionStorage.setItem(storageKey,JSON.stringify({...stored,consumed:true}));
+  }});
+}
+const returning=!!window.gameSeat;
+let checking='',generation=0;
+// A rematch or exit may delete journals while IndexedDB reads its directory.
+// Collect the live directory and file bytes together after that asynchronous read.
+window.gameSyncSaves=(idb,mount)=>{
+  if(mount.type!==idb)return false;
+  const backend=Object.create(idb);
+  backend.syncfs=(mounted,populate,done)=>{
+    if(populate)return idb.syncfs(mounted,true,done);
+    idb.getRemoteSet(mounted,(error,remote)=>{
+      if(error)return done(error);
+      idb.getLocalSet(mounted,(localError,local)=>{
+        if(localError)return done(localError);
+        idb.reconcile(local,remote,done);
+      });
+    });
+  };
+  mount.type=backend;
+  return true;
+};
+window.gameVersionClear=()=>{checking='';generation++;$('update').hidden=true};
+window.gameVersionCheck=async(peer,room,side,match,identity,seq)=>{
+  const key=JSON.stringify([room,side,match,peer]);
+  if(checking===key)return;
+  checking=key;
+  const current=++generation;
+  $('update').querySelector('p').textContent='版を確かめています';
+  $('renew').hidden=true;
+  $('renew').textContent='新しくする';
+  $('update').hidden=false;
+  $('renew').disabled=true;
+  $('end-match').onclick=()=>{if(window.gameVersionEnd)window.gameVersionEnd()};
+  const role=side==='h'?'host':'guest';
+  const url=new URL('index.html',location.href);
+  url.search=location.search;
+  url.hash=location.hash;
+  url.searchParams.set('v',peer);
+  try {
+    const response=await fetch(url,{cache:'no-store'});
+    if(!response.ok)throw Error(response.status);
+    const stamp=(await response.text()).match(/const HAN='([^']+)'/);
+    if(!stamp)throw Error('版を確認できません');
+    if(current!==generation)return;
+    const target=version(stamp[1]);
+    if(target===window.gameBuild){
+      $('update').querySelector('p').textContent='相手にもページを開き直してもらってください';
+      return;
+    }
+    $('update').querySelector('p').textContent='新しい版があります';
+    $('renew').hidden=false;
+    const count=stored && stored.match===match && stored.target===target ? stored.count : 0;
+    $('update').hidden=false;
+    $('renew').disabled=count>=2;
+    $('renew').onclick=()=>{
+      $('renew').disabled=true;
+      sessionStorage.setItem(storageKey,JSON.stringify({room,role,match,identity,seq,target,count:count+1}));
+      url.search=new URLSearchParams({v:target,room,role});
+      for(const [name,value] of query)
+        if(!['han','v','room','role'].includes(name))url.searchParams.append(name,value);
+      location.replace(url.href);
+    };
+  } catch {
+    if(current!==generation)return;
+    $('update').querySelector('p').textContent='版を確認できませんでした';
+    $('renew').textContent='もう一度確かめる';
+    $('renew').hidden=false;
+    $('renew').disabled=false;
+    $('renew').onclick=()=>{checking='';window.gameVersionCheck(peer,room,side,match,identity,seq)};
+  }
+};
+// 窓が、ゲームの並べ方（667×344 粒の整数倍）に少し足りない時は、足りる大きさで描いて、窓に合わせて縮めて見せる
+const root=document.documentElement,shrink=()=>{const d=devicePixelRatio||1,W=root.clientWidth*d,H=root.clientHeight*d,n=Math.floor(Math.min(W/667,H/344));if(W>=1904&&H>=856||n>=1&&Math.max(667*n/W,375*n/H)>=.75)return 1;return Math.min(W/(667*(n+1)),H/(344*(n+1)))};
+const coarse=matchMedia('(pointer:coarse)'), portrait=matchMedia('(orientation:portrait)');
+const policy=coarse.matches?0:2;
+let lost=false, wakeFrame=0, leftPage=false;
+function sync() {
+  window.gameBlocked=document.hidden || lost || (coarse.matches && portrait.matches);
+  if(document.hidden) leftPage=true;
+  if(window.gamePause) window.gamePause(window.gameBlocked, leftPage && !window.gameBlocked);
+  if(!window.gameBlocked) leftPage=false;
+}
+function wake() {
+  cancelAnimationFrame(wakeFrame);
+  if(document.hidden || lost || (coarse.matches && portrait.matches)) return sync();
+  // Keep the first frame after suspension paused.
+  wakeFrame=requestAnimationFrame(()=>{wakeFrame=requestAnimationFrame(sync)});
+}
+function fit() {
+  const scale=(devicePixelRatio||1)>=2?2:1;
+  const w=root.clientWidth, h=root.clientHeight;
+  if(cv.width!==w*scale) cv.width=w*scale;
+  if(cv.height!==h*scale) cv.height=h*scale;
+  cv.style.width=w+'px'; cv.style.height=h+'px';
+  const r=$('safe').getBoundingClientRect();
+  const v=window.visualViewport, x=v?.offsetLeft??0, y=v?.offsetTop??0;
+  window.gameSafe=[Math.ceil(Math.max(r.left,x)),Math.ceil(Math.max(r.top,y)),
+    Math.floor(Math.min(r.right,w,x+(v?.width??w))),Math.floor(Math.min(r.bottom,h,y+(v?.height??h)))];
+  window.gameScale=scale;
+  if(window.gameResize) window.gameResize();
+}
+if(coarse.matches){
+  fit(); addEventListener('resize',fit);
+  matchMedia('(min-resolution: 2dppx)').addEventListener('change',fit);
+  addEventListener('orientationchange',()=>requestAnimationFrame(fit));
+  window.visualViewport?.addEventListener('resize',fit);
+  window.visualViewport?.addEventListener('scroll',fit);
+  new ResizeObserver(fit).observe($('safe'));
+} else {
+  let k=1;const desktopFit=()=>{k=shrink();cv.style.transform=k<1?`scale(${k})`:'';cv.style.imageRendering=k<1?'auto':''};desktopFit();addEventListener('resize',desktopFit);
+  Object.defineProperty(window,'innerWidth',{configurable:true,get:()=>Math.ceil(root.clientWidth/k)});
+  Object.defineProperty(window,'innerHeight',{configurable:true,get:()=>Math.ceil(root.clientHeight/k)});
+}
+window.gameTouch=coarse.matches;
+portrait.addEventListener('change',wake);
+document.addEventListener('visibilitychange',wake);
+addEventListener('pagehide',()=>{
+  cancelAnimationFrame(wakeFrame);
+  leftPage=true; window.gameBlocked=true;
+  if(window.gamePause) window.gamePause(true,false);
+});
+addEventListener('pageshow',wake);
+sync();
+for(const type of ['gesturestart','gesturechange','gestureend','selectstart','contextmenu'])
+  document.addEventListener(type,e=>e.preventDefault(),{passive:false});
+cv.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+cv.addEventListener('webglcontextlost',e=>{
+  e.preventDefault(); lost=true; sync();
+  go.style.display='grid'; b.textContent='もう一度ひらく'; b.disabled=false;
+  b.onclick=()=>location.reload();
+});
+const contexts=new Set();
+function resumeAudio(){
+  for(const ctx of contexts) if(['suspended','interrupted'].includes(ctx.state)) ctx.resume().catch(()=>{});
+}
+function enableAudio(){
+  // Godot constructs its context after asynchronous startup. Unlock it in the tap.
+  const Audio=window.AudioContext || window.webkitAudioContext;
+  let first=Audio && location.hash!=='#mute'?new Audio():null;
+  if(first){contexts.add(first);resumeAudio()}
+  for(const name of ['AudioContext','webkitAudioContext']){
+    const Base=window[name]; if(!Base) continue;
+    window[name]=new Proxy(Base,{construct(target,args){
+      const ctx=first || Reflect.construct(target,args); first=null; contexts.add(ctx); resumeAudio(); return ctx;
+    }});
+  }
+  let probe=0, needsGestureCheck=false;
+  function tapAudio(){
+    if(needsGestureCheck) checkAudio();
+    else resumeAudio();
+  }
+  addEventListener('pointerdown',tapAudio,true);
+  addEventListener('touchend',tapAudio,true);
+  const recovering=new WeakSet();
+  function checkAudio(){
+    clearTimeout(probe);
+    if(document.hidden) return;
+    needsGestureCheck=false;
+    resumeAudio();
+    const times=Array.from(contexts,ctx=>[ctx,ctx.currentTime]);
+    probe=setTimeout(()=>{
+      if(document.hidden) return;
+      for(const [ctx,t] of times){
+        if(ctx.state==='suspended' || ctx.state==='interrupted') needsGestureCheck=true;
+        if(ctx.state!=='running' || ctx.currentTime!==t || recovering.has(ctx)) continue;
+        recovering.add(ctx);
+        ctx.suspend().then(()=>{if(!document.hidden) return ctx.resume()})
+          .catch(()=>{needsGestureCheck=true}).finally(()=>recovering.delete(ctx));
+      }
+    },300);
+  }
+  addEventListener('pageshow',checkAudio);
+  document.addEventListener('visibilitychange',checkAudio);
+}
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+cv.addEventListener('wheel',e=>e.preventDefault(),{passive:false});
+const fail=e=>{if(lost)return;go.style.display='grid';b.textContent='開けませんでした';$('memo').textContent=String(e&&e.message||e)};
+// ゲームの中身（.pck）は、配れる形にするため .wasm の入れ物に分けて入れてある（はじめの18バイトが入れ物）
+const PARTS=[["g0.wasm", 0], ["g1.wasm", 24000000], ["g2.wasm", 48000000]],SIZE=70142040,CODE=32012415;
+let got=0,code=0;const show=()=>{const v=Math.min(99,Math.floor(100*(got+code)/(SIZE+CODE)));fill.style.width=v+'%';b.textContent='読みこみ中 '+v+'%'};
+const eng=new Engine({executable:'index',mainPack:'game.pck',canvas:cv,canvasResizePolicy:policy,focusCanvas:true,args:[],fileSizes:{'index.wasm':CODE,'game.pck':SIZE},onProgress:c=>{code=Math.min(c,CODE);if(b.disabled)show()}});
+const asset=name=>name+'?v='+encodeURIComponent(packVersion);
+// Godot appends its suffix to the loader base. Keep that suffix in the fragment
+// for the initial wasm request, and supply normal stamped paths to the module.
+const moduleConfig=eng.config.getModuleConfig.bind(eng.config);
+eng.config.getModuleConfig=(_,response)=>{
+  const config=moduleConfig('index',response), locate=config.locateFile;
+  config.locateFile=file=>{
+    const path=locate(file);
+    return path.startsWith('index.')?asset(path):path;
+  };
+  return config;
+};
+// HAN is the first twelve digits of the complete pack's MD5. Check the assembled
+// bytes before Godot sees them, including when deployment cuts across a fetch.
+function packStamp(bytes){
+  const shifts=[7,12,17,22,5,9,14,20,4,11,16,23,6,10,15,21];
+  const constants=Int32Array.from({length:64},(_,i)=>Math.floor(Math.abs(Math.sin(i+1))*4294967296));
+  const indices=Uint8Array.from({length:64},(_,i)=>[i,5*i+1,3*i+5,7*i][i>>>4]&15);
+  const state=new Int32Array([0x67452301,0xefcdab89,0x98badcfe,0x10325476]);
+  function blocks(words){
+    for(let at=0;at<words.length;at+=16){
+      let [a,b,c,d]=state;
+      for(let i=0;i<64;i++){
+        const group=i>>>4;
+        const f=group===0?(b&c)|(~b&d):group===1?(d&b)|(~d&c):group===2?b^c^d:c^(b|~d);
+        const j=indices[i], s=shifts[4*group+(i&3)];
+        const sum=(a+f+constants[i]+words[at+j])|0;
+        a=d;d=c;c=b;b=(b+((sum<<s)|(sum>>>(32-s))))|0;
+      }
+      state[0]+=a;state[1]+=b;state[2]+=c;state[3]+=d;
+    }
+  }
+  const full=Math.floor(bytes.length/64)*64, left=bytes.length-full;
+  blocks(new Int32Array(bytes.buffer,bytes.byteOffset,full/4));
+  const tail=new Uint8Array(left<56?64:128);
+  tail.set(bytes.subarray(full));tail[left]=128;
+  const end=new DataView(tail.buffer);
+  end.setUint32(tail.length-8,bytes.length*8,true);
+  end.setUint32(tail.length-4,Math.floor(bytes.length/536870912),true);
+  blocks(new Int32Array(tail.buffer));
+  return Array.from(new Uint8Array(state.buffer,0,6),x=>x.toString(16).padStart(2,'0')).join('');
+}
+function reopen(target){
+  const url=new URL(location.href);
+  url.searchParams.set('v',target);
+  if(returning)sessionStorage.setItem(storageKey,JSON.stringify({...stored,target,consumed:false}));
+  location.replace(url);
+}
+async function loadPack(){
+  if(packVersion!=='dev'){
+    const url=new URL('index.html',location.href);
+    const fresh=await fetch(url,{cache:'no-cache'});
+    if(!fresh.ok) throw Error('版を確認できません');
+    const stamp=(await fresh.text()).match(/const HAN='([^']+)'/);
+    if(!stamp) throw Error('版を確認できません');
+    if(stamp[1]!==packVersion){reopen(stamp[1]);return new Promise(()=>{});}
+  }
+  await eng.init(asset('index.wasm')+'#index');
+  const pack=new Uint8Array(SIZE);
+  for(let i=0;i<PARTS.length;i++){
+    const [file,at]=PARTS[i], end=PARTS[i+1]?.[1]??SIZE;
+    const response=await fetch(asset(file));
+    if(!response.ok) throw new Error(file+' '+response.status);
+    const reader=response.body.getReader();
+    let pos=at, header=18;
+    try {
+      for(;;){
+        const {done,value}=await reader.read();
+        if(done) break;
+        const skip=Math.min(header,value.length), data=value.subarray(skip);
+        header-=skip;
+        if(pos+data.length>end) throw new Error(file+' の長さが違います');
+        pack.set(data,pos); pos+=data.length; got+=data.length; show();
+      }
+      if(header || pos!==end) throw new Error(file+' が途中で終わりました');
+    } catch(error){await reader.cancel().catch(()=>{}); throw error}
+    finally {reader.releaseLock()}
+  }
+  if(packVersion!=='dev' && packStamp(pack)!==packVersion) throw Error('部品の版が違います。ページを開き直してください');
+  if(typeof eng.copyToFS==='function') return eng.copyToFS('game.pck',pack.buffer);
+  return eng.preloadFile(pack.buffer,'game.pck');
+}
+loadPack()
+  .then(() => {
+    fill.style.width = '100%';
+    b.disabled = false;
+    b.textContent = '1人で';
+    $('friend').disabled = false;
+    b.focus();
+    if(returning) start(true);
+  })
+  .catch(error => {
+    fail(error);
+  });
+// アドレスの後ろに #mute を付けると、音なしで始まる
+function start(friend){
+const query=new URLSearchParams(location.search), args=['--'];
+if(friend)args.push('--friend');
+const role=query.get('role'),room=query.get('room');if(['host','guest'].includes(role))args.push('--role',role);if(room&&/^[0-9]{4}$/.test(room)&&room.length===4)args.push('--room',room);
+if(location.hash==='#mute')args.push('--mute');
+$('friend').disabled=true;
+enableAudio();b.disabled=true;b.textContent='はじまります';eng.start({canvas:cv,canvasResizePolicy:policy,args:['--main-pack','game.pck',...args],onExit:code=>{if(code!==0){fail('終了コード '+code);return}go.style.display='grid';b.textContent='終了しました';$('memo').textContent='ページを開き直すと、また遊べます'}}).then(()=>{if(!lost){go.style.display='none';cv.focus();if(coarse.matches)fit()}}).catch(fail)};
+b.onclick=()=>start(false);
+$('friend').onclick=()=>start(true);
+}</script><a id="iri" href="../" aria-label="遊びの入口へ戻る" style="position:fixed;left:max(8px,env(safe-area-inset-left));top:max(6px,env(safe-area-inset-top));z-index:9;min-width:64px;min-height:44px;display:grid;place-items:center;background:#61442d;color:#fff6dc;border:2px solid #ccab76;text-decoration:none">入口へ</a><script>document.getElementById("go").appendChild(document.getElementById("iri"))</script><script>if(location.hash==="#tomodachi")document.getElementById("b").style.display="none"</script></body></html>

@@ -49,7 +49,8 @@ const fit=()=>{
 };
 fit();new ResizeObserver(fit).observe(frame);
 let listener,started=false;
-const state=()=>listener?.(!started || lost || document.hidden || coarse.matches && portrait.matches);
+const hikae=()=>{if(started&&!lost)window.nouenHikae?.()};
+const state=()=>{listener?.(!started || lost || document.hidden || coarse.matches && portrait.matches);if(document.hidden)hikae()};
 window.nouenListen=fn=>{
   listener=fn;
   fn(true);
@@ -68,7 +69,7 @@ const fingers=new Set();
 function releaseTouches(){fingers.clear(); if(started && coarse.matches){listener?.(false,true)}}
 cv.addEventListener('touchcancel',releaseTouches,true);
 addEventListener('blur',releaseTouches);
-addEventListener('pagehide',()=>listener?.(true));
+addEventListener('pagehide',()=>{listener?.(true);hikae()});
 for(const type of ['touchstart','touchmove','touchend']){
   cv.addEventListener(type,e=>{
     const live=new Set(Array.from(e.touches,t=>t.identifier));
@@ -85,6 +86,17 @@ addEventListener('pointerdown',resume,true);
 addEventListener('touchend',resume,true);
 addEventListener('pageshow',resume);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)resume()});
+// ブラウザの「戻る」（Opera などの、右を押しながら動かす操作）で、遊んでいる途中にページが変わらないようにする。
+// 遊びの前に足場を2つ積み、戻されたらすぐ元の段へ返す。抜ける時は「入口へ」かタブを閉じる。
+const DEN=3;let migi=-1e9;
+const dan=()=>history.state&&history.state.asobi||0;
+const tsumu=()=>{const d=dan();if(started&&d<DEN){if(!d)history.replaceState({asobi:1},'');history.pushState({asobi:(d||1)+1},'')}};
+addEventListener('popstate',()=>{const d=dan();if(started&&d&&d<DEN)history.go(DEN-d)});
+for(const n of ['pointerdown','pointerup','keydown'])addEventListener(n,()=>{if(started)try{tsumu()}catch(e){}},true);
+// 右を押している間と直後に、読み直し・別のページ・閉じるが起きた時だけ、ブラウザに確かめさせる
+for(const n of ['pointerdown','pointermove','pointerup'])addEventListener(n,e=>{if(e.buttons&2||e.button===2)migi=performance.now()},true);
+addEventListener('beforeunload',e=>{if(started&&performance.now()-migi<1500){e.preventDefault();e.returnValue=''}});
+if(/\bOPR\//.test(navigator.userAgent)&&!coarse.matches)$('memo').textContent='Opera では右を押したまま動かすと、ブラウザの操作になる事があります。歩くのは W・A・S・D でもできます';
 const packRequest = new AbortController();
 let lost=false;
 cv.addEventListener('webglcontextlost',e=>{
